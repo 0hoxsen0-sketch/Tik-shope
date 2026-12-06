@@ -4,366 +4,588 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b0a">
-<title>TIK SHOP | تیک شاپ</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+<meta name="theme-color" content="#090d09">
+<title>TIK SHOP | خرید کتونی و کفش اسپرت</title>
+<meta name="description" content="تیک شاپ؛ خرید کتونی و کفش اسپرت با کیفیت خوب و قیمت مناسب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+<style>
 :root{
-  --bg:#090b0a;
-  --panel:#121613;
-  --green:#b7ff35;
-  --muted:#9ba39b;
-  --white:#f7f9f5;
+  --bg:#080b09;
+  --panel:#101611;
+  --panel2:#151d16;
+  --green:#a4ff32;
+  --green2:#78d91d;
+  --text:#f5f7f3;
+  --muted:#9ca79b;
+  --line:#263128;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;background:var(--bg);color:var(--white);
+  margin:0;background:var(--bg);color:var(--text);
   font-family:'Vazirmatn',Tahoma,sans-serif;
 }
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 .container{width:min(1160px,92%);margin:auto}
+.topbar{
+  background:var(--green);color:#10150d;text-align:center;
+  padding:9px 12px;font-size:12px;font-weight:800;
+}
 header{
-  position:sticky;top:0;z-index:10;
-  background:rgba(9,11,10,.93);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid #252b26;
+  position:sticky;top:0;z-index:50;
+  background:rgba(8,11,9,.94);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
 }
 .nav{
-  min-height:76px;display:flex;align-items:center;
+  height:76px;display:flex;align-items:center;
   justify-content:space-between;gap:20px;
 }
 .logo{font-size:27px;font-weight:900;letter-spacing:1px}
 .logo span{color:var(--green)}
-.nav-links{display:flex;gap:24px;color:#d4d9d2;font-size:13px}
+.logo small{display:block;font-size:9px;letter-spacing:5px;color:var(--muted);margin-top:-7px}
+.nav-links{display:flex;gap:28px;color:#d4dbd1;font-size:13px}
 .nav-links a:hover{color:var(--green)}
-.cart-btn,.green-btn{
-  border:0;background:var(--green);color:#10150b;
-  padding:12px 18px;border-radius:9px;font-weight:900;
+.nav-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  background:var(--panel2);color:white;border:1px solid var(--line);
+  border-radius:12px;padding:10px 13px;
 }
-.cart-btn{white-space:nowrap}
+.cart-count{
+  display:inline-grid;place-items:center;background:var(--green);
+  color:#10150d;border-radius:50%;width:19px;height:19px;
+  font-size:11px;font-weight:900;margin-right:4px;
+}
+.menu-btn{display:none}
 .hero{
-  position:relative;overflow:hidden;
-  min-height:510px;display:flex;align-items:center;
-  background:
-    radial-gradient(ellipse at 15% 55%,rgba(139,255,31,.20),transparent 38%),
-    linear-gradient(115deg,#101711,#080a09 65%,#172019);
-  border-bottom:1px solid #252d25;
+  min-height:560px;position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  border-bottom:1px solid var(--line);
+  background:#101711;
 }
-.hero:before{
-  content:"";position:absolute;inset:0;opacity:.14;
-  background-image:linear-gradient(135deg,#ffffff 1px,transparent 1px);
-  background-size:38px 38px;
+.hero-bg{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
 }
-.hero-content{position:relative;z-index:1;padding:70px 0;max-width:620px}
-.eyebrow{color:var(--green);font-size:13px;font-weight:800;letter-spacing:2px}
-h1{font-size:clamp(36px,6vw,65px);line-height:1.45;margin:15px 0}
-h1 span{color:var(--green)}
-.hero p{color:#c0c8c0;line-height:2.2;max-width:490px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
-.outline-btn{
-  border:1px solid #687268;background:transparent;color:white;
-  padding:11px 19px;border-radius:9px;
+.hero:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(270deg,#080d09 0%,rgba(8,13,9,.94) 30%,rgba(8,13,9,.52) 62%,rgba(8,13,9,.12) 100%);
 }
-.hero-shoe{
-  position:absolute;left:4%;top:50%;transform:translateY(-50%) rotate(0deg);
-  width:min(43%,450px);height:300px;
-  display:grid;place-items:center;
-  filter:drop-shadow(0 28px 25px #000);
+.hero-content{position:relative;z-index:2;width:100%;padding:75px 0}
+.eyebrow{
+  color:var(--green);font-size:12px;font-weight:800;
+  letter-spacing:3px;margin-bottom:18px;
 }
-.hero-shoe img{width:100%;height:100%;object-fit:contain}
-.section{padding:65px 0}
+.hero h1{font-size:clamp(35px,5vw,62px);line-height:1.5;margin:0 0 15px;font-weight:900}
+.hero h1 span{color:var(--green)}
+.hero p{color:#c3cdc0;line-height:2.2;max-width:490px;font-size:15px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  border:0;border-radius:12px;padding:13px 23px;
+  font-weight:800;font-size:13px;display:inline-flex;
+  align-items:center;justify-content:center;gap:8px;
+}
+.btn-green{background:var(--green);color:#10150d}
+.btn-green:hover{background:#c0ff75}
+.btn-outline{background:transparent;color:white;border:1px solid #687568}
+.section{padding:75px 0}
 .section-head{
   display:flex;justify-content:space-between;align-items:end;
-  gap:15px;margin-bottom:25px;flex-wrap:wrap;
+  gap:15px;margin-bottom:28px;
 }
-.section-head h2{font-size:25px;margin:0}
-.section-head p{color:var(--muted);font-size:13px;margin:7px 0 0}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.section-head h2{font-size:26px;margin:0}
+.section-head p{color:var(--muted);font-size:12px;margin:8px 0 0}
+.section-head a{color:var(--green);font-size:12px}
+.categories{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+}
 .category{
-  background:linear-gradient(145deg,#1a211b,#101310);
-  border:1px solid #293129;border-radius:13px;
-  padding:25px 15px;text-align:center;transition:.2s;
+  position:relative;overflow:hidden;border:1px solid var(--line);
+  border-radius:17px;background:var(--panel);padding:25px 18px;
+  min-height:130px;transition:.25s;
 }
 .category:hover{border-color:var(--green);transform:translateY(-4px)}
-.category strong{display:block;font-size:17px}
-.category small{color:var(--muted);display:block;margin-top:6px}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:23px}
+.category strong{font-size:19px;display:block}
+.category span{font-size:11px;color:var(--muted);display:block;margin-top:7px}
+.category i{
+  position:absolute;left:17px;bottom:8px;
+  font-size:42px;font-style:normal;opacity:.2;
+}
+.products-section{background:#0c110d;border-top:1px solid #1b251d;border-bottom:1px solid #1b251d}
+.toolbar{
+  display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;
+}
+.search-box,.sort-box{
+  background:var(--panel);border:1px solid var(--line);
+  color:white;border-radius:11px;padding:12px 14px;outline:none;
+}
+.search-box{flex:1;min-width:190px}
+.sort-box{min-width:150px}
+.search-box:focus,.sort-box:focus{border-color:var(--green)}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
 .filter{
-  color:#dce3da;background:#171d18;border:1px solid #303a30;
-  border-radius:30px;padding:9px 17px;
+  background:var(--panel);color:#cbd3c8;border:1px solid var(--line);
+  border-radius:30px;padding:8px 16px;font-size:12px;
 }
-.filter.active,.filter:hover{background:var(--green);color:#111;border-color:var(--green)}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.filter.active{background:var(--green);color:#10150d;border-color:var(--green);font-weight:800}
+.product-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
 .product{
-  background:var(--panel);border:1px solid #252d26;
-  border-radius:13px;overflow:hidden;transition:.2s;
+  overflow:hidden;background:var(--panel);border:1px solid var(--line);
+  border-radius:17px;transition:.25s;
 }
-.product:hover{transform:translateY(-4px);border-color:#688a38}
-.product-img{height:205px;background:#1b211c;position:relative}
-.product-img img{width:100%;height:100%;object-fit:cover}
+.product:hover{transform:translateY(-5px);border-color:#597044}
+.product-image{
+  height:235px;background:#e8e8e8;position:relative;overflow:hidden;
+}
+.product-image img{
+  width:100%;height:100%;object-fit:cover;transition:.4s;
+}
+.product:hover .product-image img{transform:scale(1.05)}
 .product-tag{
-  position:absolute;top:11px;right:11px;
-  background:var(--green);color:#111;padding:5px 9px;
-  border-radius:5px;font-size:10px;font-weight:900;
+  position:absolute;top:12px;right:12px;
+  background:var(--green);color:#10150d;padding:5px 10px;
+  border-radius:20px;font-size:10px;font-weight:900;
 }
-.product-info{padding:15px}
-.product-info h3{font-size:15px;margin:0 0 7px}
-.product-info p{color:var(--muted);font-size:12px;margin:0 0 13px}
-.price{font-weight:900;color:var(--green);font-size:15px}
-.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.product-info{padding:17px}
+.product-info h3{font-size:15px;margin:0 0 8px}
+.product-info p{font-size:11px;color:var(--muted);margin:0 0 14px}
+.price{font-size:17px;font-weight:900;color:var(--green)}
+.price small{font-size:10px;color:var(--muted);font-weight:400}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .add-btn{
-  border:1px solid var(--green);color:var(--green);
-  background:transparent;border-radius:7px;padding:8px 11px;font-size:12px;
+  border:1px solid var(--green);background:transparent;color:var(--green);
+  border-radius:9px;padding:9px 12px;font-size:11px;font-weight:800;
 }
-.add-btn:hover{background:var(--green);color:#111}
-.features{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+.add-btn:hover{background:var(--green);color:#10150d}
+.empty{
+  grid-column:1/-1;text-align:center;padding:50px 15px;
+  color:var(--muted);border:1px dashed var(--line);border-radius:15px;
 }
-.feature{
-  padding:22px;background:#121713;border:1px solid #293129;
-  border-radius:12px;
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.benefit{
+  padding:23px;background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;text-align:center;
 }
-.feature b{display:block;color:var(--green);margin-bottom:7px}
-.feature p{font-size:12px;color:var(--muted);line-height:2;margin:0}
-footer{border-top:1px solid #283028;padding:30px 0;color:var(--muted);font-size:12px}
-.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.benefit .emoji{font-size:30px}
+.benefit h3{font-size:14px;margin:12px 0 5px}
+.benefit p{font-size:11px;color:var(--muted);margin:0;line-height:2}
+.cta{
+  padding:40px 25px;text-align:center;border-radius:20px;
+  background:linear-gradient(120deg,#172518,#101711);
+  border:1px solid #33452e;
+}
+.cta h2{font-size:25px;margin:0 0 10px}
+.cta p{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);padding:35px 0 20px}
+.footer-inner{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.footer-inner p{color:var(--muted);font-size:12px;line-height:2}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#c4cec1}
+.copyright{text-align:center;border-top:1px solid var(--line);padding-top:18px;margin-top:25px;color:#718071;font-size:10px}
 .overlay{
-  position:fixed;inset:0;background:#000b;z-index:30;
-  display:none;align-items:center;justify-content:center;padding:15px;
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);
+  z-index:100;align-items:center;justify-content:center;padding:15px;
 }
 .overlay.show{display:flex}
 .modal{
-  width:min(480px,100%);max-height:90vh;overflow:auto;
-  background:#141a15;border:1px solid #374237;border-radius:15px;padding:22px;
+  width:min(500px,100%);max-height:90vh;overflow:auto;
+  background:#101711;border:1px solid #344334;border-radius:18px;padding:22px;
 }
-.modal-head{display:flex;justify-content:space-between;align-items:center}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-head h2{font-size:19px;margin:0}
 .close{background:none;border:0;color:white;font-size:25px}
-.modal h2{margin-top:0}
-.modal label{display:block;font-size:12px;color:#c6cec5;margin:14px 0 6px}
-.modal input,.modal select{
-  width:100%;padding:12px;background:#090e0a;color:white;
-  border:1px solid #3a463a;border-radius:8px;outline:none;
+.cart-item{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  border-bottom:1px solid var(--line);padding:13px 0;font-size:12px;
 }
-.modal input:focus,.modal select:focus{border-color:var(--green)}
-.sizes{display:flex;gap:7px;flex-wrap:wrap}
-.size-btn{
-  padding:9px 13px;background:#202920;color:white;
-  border:1px solid #3b493b;border-radius:7px;
+.cart-item small{display:block;color:var(--muted);margin-top:5px}
+.remove{background:none;border:0;color:#ff7777;font-size:12px}
+.cart-total{display:flex;justify-content:space-between;margin:20px 0;font-weight:900}
+.form-field{margin:13px 0}
+.form-field label{display:block;font-size:12px;margin-bottom:7px;color:#cbd5c8}
+.form-field input,.form-field select,.form-field textarea{
+  width:100%;background:#080d09;color:white;border:1px solid var(--line);
+  border-radius:10px;padding:12px;outline:none;
 }
-.size-btn.selected{background:var(--green);color:#111;border-color:var(--green)}
-.cart-line{
-  display:flex;justify-content:space-between;gap:12px;
-  padding:12px 0;border-bottom:1px solid #303830;font-size:13px;
+.form-field textarea{min-height:75px;resize:vertical}
+.size-options{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.size-option{
+  background:#172019;color:white;border:1px solid var(--line);
+  border-radius:8px;padding:8px 12px;font-size:12px;
 }
-.remove{background:none;border:0;color:#ff7777}
-.total{display:flex;justify-content:space-between;margin:20px 0;font-weight:900}
-.notice{font-size:11px;line-height:2;color:#aab4a9;background:#202820;padding:10px;border-radius:8px}
-.empty{text-align:center;color:var(--muted);padding:25px}
+.size-option.selected{background:var(--green);color:#10150d;border-color:var(--green)}
+.notice{color:var(--muted);font-size:11px;line-height:2;margin-top:12px}
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:var(--green);color:#10150d;padding:12px 20px;
+  border-radius:12px;font-size:12px;font-weight:800;
+  z-index:200;display:none;white-space:nowrap;
+}
+.toast.show{display:block}
 @media(max-width:800px){
- .nav-links{display:none}
- .hero{min-height:570px}
- .hero-content{padding:55px 0 220px}
-  .hero-shoe{width:65%;height:210px;top:auto;bottom:5px;left:0;transform:rotate(0deg)}
- .products{grid-template-columns:repeat(2,1fr)}
- .categories{grid-template-columns:repeat(2,1fr)}
+  .nav{height:66px}
+  .nav-links{display:none}
+  .menu-btn{display:inline-block}
+  .hero{min-height:540px}
+  .hero-bg{object-position:42% center}
+  .hero:after{background:linear-gradient(0deg,#080d09 0%,rgba(8,13,9,.85) 42%,rgba(8,13,9,.25) 100%)}
+  .hero-content{padding:230px 0 45px}
+  .hero h1{font-size:37px}
+  .hero p{font-size:13px}
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .product-image{height:170px}
+  .product-info{padding:12px}
+  .product-info h3{font-size:12px}
+  .price{font-size:14px}
+  .add-btn{padding:8px;font-size:10px}
+  .benefits{grid-template-columns:1fr}
+  .section{padding:52px 0}
 }
-@media(max-width:430px){
- .logo{font-size:22px}
- .cart-btn{padding:10px 12px;font-size:12px}
- .product-img{height:160px}
- .features{grid-template-columns:1fr}
+@media(max-width:390px){
+  .product-image{height:145px}
+  .hero h1{font-size:32px}
+  .logo{font-size:23px}
 }
 </style>
 </head>
+
 <body>
 
+<div class="topbar">استایل جذاب، کیفیت خوب، قیمت منصفانه 💚</div>
+
 <header>
- <div class="container nav">
-  <a class="logo" href="#">TIK<span>SHOP</span></a>
-  <nav class="nav-links">
-   <a href="#home">خانه</a>
-   <a href="#categories">دسته‌بندی</a>
-   <a href="#products">محصولات</a>
-   <a href="#about">درباره ما</a>
-  </nav>
-  <button class="cart-btn" onclick="openCart()">سبد خرید (<span id="cartCount">0</span>)</button>
- </div>
+  <div class="container nav">
+    <a href="#home" class="logo">TIK<span>SHOP</span><small>STEP INTO STYLE</small></a>
+    <nav class="nav-links">
+      <a href="#home">خانه</a>
+      <a href="#categories">دسته‌بندی‌ها</a>
+      <a href="#products">محصولات</a>
+      <a href="#about">درباره ما</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="openCart()">🛒 سبد خرید <span class="cart-count" id="cartCount">0</span></button>
+      <button class="icon-btn menu-btn" onclick="document.getElementById('categories').scrollIntoView()">☰</button>
+    </div>
+  </div>
 </header>
 
 <main>
 <section class="hero" id="home">
- <div class="container">
-  <div class="hero-content">
-   <div class="eyebrow">WELCOME TO TIK SHOP</div>
-   <h1>کیفیت رو بپوش،<br><span>هوشمندانه هزینه کن!</span></h1>
-   <p>استایل جذاب، کیفیت خوب و قیمت منصفانه. مدل مورد علاقه‌ات رو پیدا کن و با خیال راحت انتخاب کن.</p>
-   <div class="hero-actions">
-    <a class="green-btn" href="#products">مشاهده محصولات</a>
-    <a class="outline-btn" href="#categories">دسته‌بندی‌ها</a>
-   </div>
+  <img class="hero-bg" src="20261206_033213_0000.png" alt="کالکشن کتونی تیک شاپ">
+  <div class="container hero-content">
+    <div class="eyebrow">WELCOME TO TIK SHOP</div>
+    <h1>کیفیت رو بپوش،<br><span>هوشمندانه هزینه کن!</span></h1>
+    <p>استایل جذاب، کیفیت خوب و قیمت منصفانه. مدل مورد علاقه‌ات رو پیدا کن و با خیال راحت انتخاب کن.</p>
+    <div class="hero-buttons">
+      <a class="btn btn-green" href="#products">مشاهده محصولات ←</a>
+      <a class="btn btn-outline" href="#categories">دسته‌بندی‌ها</a>
+    </div>
   </div>
- </div>
- <div class="hero-shoe">
-  <img src="20261206_033213_0000.png" alt="کتونی جردن تیک شاپ">
- </div>
 </section>
 
-<section class="section container" id="categories">
- <div class="section-head">
-  <div><h2>دسته‌بندی محصولات</h2><p>مدل مورد علاقه‌ات رو انتخاب کن</p></div>
- </div>
- <div class="categories">
-  <a class="category" href="#products" onclick="setFilter('Jordan')"><strong>JORDAN</strong><small>جردن</small></a>
-  <a class="category" href="#products" onclick="setFilter('Nike')"><strong>NIKE</strong><small>نایکی</small></a>
-  <a class="category" href="#products" onclick="setFilter('New Balance')"><strong>NEW BALANCE</strong><small>نیوبالانس</small></a>
-  <a class="category" href="#products" onclick="setFilter('Vans')"><strong>VANS</strong><small>ونس</small></a>
- </div>
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>دسته‌بندی محصولات</h2><p>استایل مورد علاقه‌ات رو انتخاب کن</p></div>
+    </div>
+    <div class="categories">
+      <a class="category" href="#products" onclick="setCategory('Jordan')"><strong>Jordan</strong><span>استایل خاص و خیابانی</span><i>👟</i></a>
+      <a class="category" href="#products" onclick="setCategory('Nike')"><strong>Nike</strong><span>راحتی و جذابیت</span><i>⚡</i></a>
+      <a class="category" href="#products" onclick="setCategory('New Balance')"><strong>New Balance</strong><span>راحتی برای هر روز</span><i>🏃</i></a>
+      <a class="category" href="#products" onclick="setCategory('Vans')"><strong>Vans</strong><span>سادگی با استایل متفاوت</span><i>🔥</i></a>
+    </div>
+  </div>
 </section>
 
-<section class="section container" id="products">
- <div class="section-head">
-  <div><h2>محصولات تیک شاپ</h2><p>محصولات و مدل‌های فروشگاه</p></div>
- </div>
- <div class="filters">
-  <button class="filter active" onclick="setFilter('all',this)">همه محصولات</button>
-  <button class="filter" onclick="setFilter('Jordan',this)">جردن</button>
-  <button class="filter" onclick="setFilter('Nike',this)">نایکی</button>
-  <button class="filter" onclick="setFilter('New Balance',this)">نیوبالانس</button>
-  <button class="filter" onclick="setFilter('Vans',this)">ونس</button>
- </div>
- <div class="products" id="productGrid"></div>
+<section class="section products-section" id="products">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>محصولات تیک شاپ</h2><p>مدل دلخواهت رو پیدا کن</p></div>
+      <a href="#products">همه محصولات</a>
+    </div>
+
+    <div class="toolbar">
+      <input class="search-box" id="searchInput" type="search" placeholder="جست‌وجوی مدل کفش..." oninput="renderProducts()">
+      <select class="sort-box" id="sortSelect" onchange="renderProducts()">
+        <option value="default">مرتب‌سازی</option>
+        <option value="low">ارزان‌ترین</option>
+        <option value="high">گران‌ترین</option>
+      </select>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter active" onclick="setCategory('همه',this)">همه</button>
+      <button class="filter" onclick="setCategory('Jordan',this)">Jordan</button>
+      <button class="filter" onclick="setCategory('Nike',this)">Nike</button>
+      <button class="filter" onclick="setCategory('New Balance',this)">New Balance</button>
+      <button class="filter" onclick="setCategory('Vans',this)">Vans</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </div>
 </section>
 
-<section class="section container" id="about">
- <div class="section-head"><div><h2>چرا TIK SHOP؟</h2><p>انتخاب هوشمندانه برای هر قدم</p></div></div>
- <div class="features">
-  <div class="feature"><b>کیفیت و قیمت مناسب</b><p>هدف ما ارائه انتخاب‌های اقتصادی و جذاب برای استایل روزمره شماست.</p></div>
-  <div class="feature"><b>انتخاب سایز</b><p>قبل از سفارش، سایزهای موجود هر محصول را بررسی و انتخاب کنید.</p></div>
-  <div class="feature"><b>خرید آسان</b><p>مدل مورد علاقه‌ات رو انتخاب کن و سفارش خودت رو ثبت کن.</p></div>
- </div>
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>چرا تیک شاپ؟</h2><p>خریدی راحت با انتخابی هوشمندانه</p></div>
+    </div>
+    <div class="benefits">
+      <div class="benefit"><div class="emoji">💚</div><h3>قیمت منصفانه</h3><p>تلاش ما ارائه محصولات با قیمت مناسب است.</p></div>
+      <div class="benefit"><div class="emoji">👟</div><h3>تنوع مدل</h3><p>مدل‌های اسپرت و روزمره برای سلیقه‌های مختلف.</p></div>
+      <div class="benefit"><div class="emoji">📦</div><h3>ثبت سفارش آسان</h3><p>مدل و سایز دلخواهت رو انتخاب کن و سفارش رو آماده کن.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <h2>استایل خودت رو بساز!</h2>
+      <p>مدل مورد علاقه‌ات رو از تیک شاپ انتخاب کن.</p>
+      <a href="#products" class="btn btn-green">دیدن محصولات</a>
+    </div>
+  </div>
 </section>
 </main>
 
 <footer>
- <div class="container footer-inner">
-  <div><b class="logo">TIK<span>SHOP</span></b><p>انتخاب هوشمندانه برای هر قدم</p></div>
-  <div>© تمامی حقوق برای TIK SHOP محفوظ است.</div>
- </div>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <a href="#home" class="logo">TIK<span>SHOP</span></a>
+        <p>کیفیت رو بپوش، هوشمندانه هزینه کن!<br>همراه شما برای انتخاب استایلی متفاوت.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">خانه</a>
+        <a href="#products">محصولات</a>
+        <a href="#categories">دسته‌بندی‌ها</a>
+        <a href="#about">درباره ما</a>
+      </div>
+    </div>
+    <div class="copyright">© تمامی حقوق برای TIK SHOP محفوظ است.</div>
+  </div>
 </footer>
 
-<div class="overlay" id="productOverlay" onclick="outsideClose(event,'productOverlay')">
- <div class="modal">
-  <div class="modal-head"><h2 id="modalTitle">انتخاب محصول</h2><button class="close" onclick="closeModal('productOverlay')">×</button></div>
-  <p id="modalPrice" class="price"></p>
-  <label>سایز مورد نظر</label>
-  <div class="sizes" id="sizeOptions"></div>
-  <label>تعداد</label>
-  <input type="number" id="quantity" min="1" max="10" value="1">
-  <button class="green-btn" style="width:100%;margin-top:18px" onclick="addToCart()">افزودن به سبد خرید</button>
- </div>
+<div class="overlay" id="productOverlay" onclick="closeOnBackdrop(event,'productOverlay')">
+  <div class="modal">
+    <div class="modal-head"><h2 id="modalProductName">انتخاب سایز</h2><button class="close" onclick="closeModal('productOverlay')">×</button></div>
+    <div id="modalProductPrice" class="price"></div>
+    <p class="notice">لطفاً سایز مورد نظرت رو انتخاب کن.</p>
+    <div class="size-options" id="sizeOptions"></div>
+    <button class="btn btn-green" style="width:100%" onclick="confirmAdd()">افزودن به سبد خرید</button>
+  </div>
 </div>
 
-<div class="overlay" id="cartOverlay" onclick="outsideClose(event,'cartOverlay')">
- <div class="modal">
-  <div class="modal-head"><h2>سبد خرید شما</h2><button class="close" onclick="closeModal('cartOverlay')">×</button></div>
-  <div id="cartItems"></div>
-  <div class="total"><span>جمع کل</span><span id="cartTotal">۰ تومان</span></div>
-  <button class="green-btn" style="width:100%" onclick="checkout()">ادامه ثبت سفارش</button>
-  <p class="notice">این نسخه آزمایشی است؛ پرداخت بانکی و ثبت نهایی سفارش هنوز فعال نشده‌اند.</p>
- </div>
+<div class="overlay" id="cartOverlay" onclick="closeOnBackdrop(event,'cartOverlay')">
+  <div class="modal">
+    <div class="modal-head"><h2>سبد خرید شما</h2><button class="close" onclick="closeModal('cartOverlay')">×</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-total"><span>مبلغ کل</span><span id="cartTotal">۰ تومان</span></div>
+    <button class="btn btn-green" style="width:100%" onclick="openCheckout()">ادامه و ثبت سفارش</button>
+    <p class="notice">این نسخه برای نمایش و آماده‌سازی سفارش است؛ پرداخت آنلاین هنوز فعال نشده است.</p>
+  </div>
 </div>
 
-<div class="overlay" id="checkoutOverlay" onclick="outsideClose(event,'checkoutOverlay')">
- <div class="modal">
-  <div class="modal-head"><h2>اطلاعات سفارش</h2><button class="close" onclick="closeModal('checkoutOverlay')">×</button></div>
-  <label>نام و نام خانوادگی</label><input id="customerName" placeholder="نام شما">
-  <label>شماره موبایل</label><input id="customerPhone" inputmode="tel" placeholder="09xxxxxxxxx">
-  <label>آدرس کامل</label><input id="customerAddress" placeholder="استان، شهر، خیابان، پلاک">
-  <button class="green-btn" style="width:100%;margin-top:18px" onclick="demoSubmit()">ثبت آزمایشی اطلاعات</button>
-  <p class="notice">در این مرحله اطلاعات به سرور یا واتساپ ارسال نمی‌شود. اتصال سفارش‌ها را در مرحله بعد راه‌اندازی می‌کنیم.</p>
- </div>
+<div class="overlay" id="checkoutOverlay" onclick="closeOnBackdrop(event,'checkoutOverlay')">
+  <div class="modal">
+    <div class="modal-head"><h2>اطلاعات سفارش</h2><button class="close" onclick="closeModal('checkoutOverlay')">×</button></div>
+    <form id="checkoutForm">
+      <div class="form-field"><label>نام و نام خانوادگی</label><input id="customerName" required placeholder="نام شما"></div>
+      <div class="form-field"><label>شماره تماس</label><input id="customerPhone" required type="tel" placeholder="09xxxxxxxxx"></div>
+      <div class="form-field"><label>آدرس و توضیحات</label><textarea id="customerAddress" placeholder="آدرس یا توضیحات سفارش"></textarea></div>
+      <button class="btn btn-green" type="submit" style="width:100%">آماده‌سازی سفارش</button>
+    </form>
+    <p class="notice">پس از آماده‌سازی، متن سفارش نمایش داده می‌شود تا آن را کپی و برای فروشگاه ارسال کنی.</p>
+  </div>
 </div>
+
+<div class="overlay" id="orderOverlay" onclick="closeOnBackdrop(event,'orderOverlay')">
+  <div class="modal">
+    <div class="modal-head"><h2>سفارش شما آماده است</h2><button class="close" onclick="closeModal('orderOverlay')">×</button></div>
+    <textarea id="orderText" style="width:100%;min-height:210px;background:#080d09;color:white;border:1px solid var(--line);border-radius:10px;padding:12px"></textarea>
+    <button class="btn btn-green" style="width:100%;margin-top:12px" onclick="copyOrder()">کپی متن سفارش</button>
+    <p class="notice">برای نهایی شدن سفارش، متن کپی‌شده را برای فروشگاه ارسال کن.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
 const products = [
- {id:1,name:"جردن ساق بلند",category:"Jordan",price:1890000,image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=80"},
- {id:2,name:"کتونی نایکی اسپرت",category:"Nike",price:1890000,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80"},
- {id:3,name:"نیوبالانس روزمره",category:"New Balance",price:1890000,image:"https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=700&q=80"},
- {id:4,name:"ونس کلاسیک",category:"Vans",price:1890000,image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=80"}
+ {id:1,name:"کتونی Jordan مشکی",brand:"Jordan",price:1890000,image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?w=700",sizes:[37,38,39,40,41,42,43,44,45]},
+ {id:2,name:"کتونی Nike اسپرت",brand:"Nike",price:1750000,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",sizes:[37,38,39,40,41,42,43,44]},
+ {id:3,name:"کتونی New Balance",brand:"New Balance",price:1950000,image:"https://images.unsplash.com/photo-1539185441755-769473a23570?w=700",sizes:[38,39,40,41,42,43,44,45]},
+ {id:4,name:"کتونی Vans کلاسیک",brand:"Vans",price:1450000,image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=700",sizes:[37,38,39,40,41,42,43]},
+ {id:5,name:"کتونی Jordan روزمره",brand:"Jordan",price:1890000,image:"https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=700",sizes:[38,39,40,41,42,43,44,45]},
+ {id:6,name:"کتونی Nike رانینگ",brand:"Nike",price:1690000,image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=700",sizes:[37,38,39,40,41,42,43,44]}
 ];
-const sizes=[37,38,39,40,41,42,43,44,45];
-let selectedProduct=null,selectedSize=null,cart=[];
-const money=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
 
-function renderProducts(filter='all'){
- const grid=document.getElementById('productGrid');
- const items=filter==='all'?products:products.filter(p=>p.category===filter);
- grid.innerHTML=items.map(p=>`
+let selectedCategory="همه";
+let selectedProduct=null;
+let selectedSize=null;
+let cart=JSON.parse(localStorage.getItem("tikshop_cart")||"[]");
+
+function money(n){return new Intl.NumberFormat("fa-IR").format(n)+" تومان"}
+
+function renderProducts(){
+ const search=document.getElementById("searchInput").value.trim().toLowerCase();
+ const sort=document.getElementById("sortSelect").value;
+ let list=products.filter(p=>
+  (selectedCategory==="همه"||p.brand===selectedCategory)&&
+  (p.name.toLowerCase().includes(search)||p.brand.toLowerCase().includes(search))
+ );
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+
+ const grid=document.getElementById("productGrid");
+ if(!list.length){
+  grid.innerHTML='<div class="empty">محصولی با این مشخصات پیدا نشد.</div>';
+  return;
+ }
+ grid.innerHTML=list.map(p=>`
  <article class="product">
-  <div class="product-img"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.category}</span></div>
-  <div class="product-info">
-   <h3>${p.name}</h3><p>انتخاب سایز و مشاهده جزئیات</p>
-   <div class="product-bottom"><span class="price">${money(p.price)}</span>
-   <button class="add-btn" onclick="chooseProduct(${p.id})">انتخاب سایز</button></div>
+  <div class="product-image">
+   <img src="${p.image}" alt="${p.name}" loading="lazy">
+   <span class="product-tag">${p.brand}</span>
   </div>
- </article>`).join('');
+  <div class="product-info">
+   <h3>${p.name}</h3>
+   <p>سایزبندی: ${p.sizes[0]} تا ${p.sizes[p.sizes.length-1]}</p>
+   <div class="product-bottom">
+    <div class="price">${money(p.price)}</div>
+    <button class="add-btn" onclick="chooseProduct(${p.id})">انتخاب سایز +</button>
+   </div>
+  </div>
+ </article>`).join("");
 }
-function setFilter(filter,button){
- renderProducts(filter);
- document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
- if(button)button.classList.add('active');
- else document.querySelectorAll('.filter')[0].classList.toggle('active',filter==='all');
+
+function setCategory(category,button){
+ selectedCategory=category;
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else document.querySelectorAll(".filter").forEach(b=>{
+  if(b.textContent.trim()===category)b.classList.add("active");
+ });
+ renderProducts();
 }
+
 function chooseProduct(id){
- selectedProduct=products.find(p=>p.id===id);selectedSize=null;
- document.getElementById('modalTitle').textContent=selectedProduct.name;
- document.getElementById('modalPrice').textContent=money(selectedProduct.price);
- document.getElementById('quantity').value=1;
- document.getElementById('sizeOptions').innerHTML=sizes.map(s=>`<button class="size-btn" onclick="selectSize(${s},this)">${s}</button>`).join('');
- document.getElementById('productOverlay').classList.add('show');
+ selectedProduct=products.find(p=>p.id===id);
+ selectedSize=null;
+ document.getElementById("modalProductName").textContent=selectedProduct.name;
+ document.getElementById("modalProductPrice").textContent=money(selectedProduct.price);
+ document.getElementById("sizeOptions").innerHTML=selectedProduct.sizes.map(s=>
+  `<button class="size-option" onclick="selectSize(${s},this)">${s}</button>`
+ ).join("");
+ openModal("productOverlay");
 }
-function selectSize(size,btn){
+
+function selectSize(size,button){
  selectedSize=size;
- document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('selected'));
- btn.classList.add('selected');
+ document.querySelectorAll(".size-option").forEach(b=>b.classList.remove("selected"));
+ button.classList.add("selected");
 }
-function addToCart(){
- if(!selectedSize){alert('لطفاً سایز کفش را انتخاب کن.');return}
- const qty=Math.max(1,Math.min(10,Number(document.getElementById('quantity').value)||1));
- const old=cart.find(x=>x.id===selectedProduct.id&&x.size===selectedSize);
- if(old)old.qty+=qty;
- else cart.push({...selectedProduct,size:selectedSize,qty});
- closeModal('productOverlay');updateCart();
+
+function confirmAdd(){
+ if(!selectedSize){showToast("اول سایز کفش رو انتخاب کن");return}
+ cart.push({id:selectedProduct.id,size:selectedSize});
+ saveCart();
+ closeModal("productOverlay");
+ showToast("به سبد خرید اضافه شد 💚");
 }
+
+function saveCart(){
+ localStorage.setItem("tikshop_cart",JSON.stringify(cart));
+ updateCart();
+}
+
 function updateCart(){
- document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
- document.getElementById('cartTotal').textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
- const area=document.getElementById('cartItems');
- area.innerHTML=cart.length?cart.map((x,i)=>`
- <div class="cart-line"><div><b>${x.name}</b><br>سایز ${x.size} · تعداد ${x.qty}<br>${money(x.price*x.qty)}</div>
- <button class="remove" onclick="removeItem(${i})">حذف</button></div>`).join(''):'<div class="empty">سبد خریدت هنوز خالیه.</div>';
+ document.getElementById("cartCount").textContent=new Intl.NumberFormat("fa-IR").format(cart.length);
 }
-function removeItem(i){cart.splice(i,1);updateCart()}
-function openCart(){updateCart();document.getElementById('cartOverlay').classList.add('show')}
-function checkout(){
- if(!cart.length){alert('سبد خرید خالی است.');return}
- closeModal('cartOverlay');document.getElementById('checkoutOverlay').classList.add('show');
+
+function openCart(){
+ renderCart();
+ openModal("cartOverlay");
 }
-function demoSubmit(){
- const name=document.getElementById('customerName').value.trim();
- const phone=document.getElementById('customerPhone').value.trim();
- const address=document.getElementById('customerAddress').value.trim();
- if(!name||!phone||!address){alert('لطفاً همه اطلاعات را وارد کن.');return}
- alert('اطلاعات آزمایشی دریافت شد. هنوز سفارش واقعی ثبت نشده است.');
+
+function renderCart(){
+ const box=document.getElementById("cartItems");
+ if(!cart.length){
+  box.innerHTML='<div class="empty">سبد خریدت هنوز خالیه!</div>';
+ }else{
+  box.innerHTML=cart.map((item,i)=>{
+   const p=products.find(x=>x.id===item.id);
+   return `<div class="cart-item">
+    <div><strong>${p.name}</strong><small>سایز ${item.size} · ${money(p.price)}</small></div>
+    <button class="remove" onclick="removeItem(${i})">حذف</button>
+   </div>`;
+  }).join("");
+ }
+ const total=cart.reduce((sum,item)=>sum+products.find(p=>p.id===item.id).price,0);
+ document.getElementById("cartTotal").textContent=money(total);
 }
-function closeModal(id){document.getElementById(id).classList.remove('show')}
-function outsideClose(e,id){if(e.target.id===id)closeModal(id)}
-renderProducts();updateCart();
+
+function removeItem(index){
+ cart.splice(index,1);
+ saveCart();
+ renderCart();
+}
+
+function openCheckout(){
+ if(!cart.length){showToast("سبد خرید خالیه");return}
+ closeModal("cartOverlay");
+ openModal("checkoutOverlay");
+}
+
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ if(!name||!phone){showToast("نام و شماره تماس رو وارد کن");return}
+ let total=0;
+ let lines=cart.map((item,i)=>{
+  const p=products.find(x=>x.id===item.id);
+  total+=p.price;
+  return `${i+1}- ${p.name} | سایز ${item.size} | ${money(p.price)}`;
+ });
+ const message=
+ `سفارش جدید از سایت TIK SHOP\n\nنام: ${name}\nشماره تماس: ${phone}\nآدرس: ${address||"ثبت نشده"}\n\nمحصولات:\n${lines.join("\n")}\n\nمبلغ کل: ${money(total)}`;
+ document.getElementById("orderText").value=message;
+ closeModal("checkoutOverlay");
+ openModal("orderOverlay");
+});
+
+async function copyOrder(){
+ const text=document.getElementById("orderText").value;
+ try{
+  await navigator.clipboard.writeText(text);
+  showToast("متن سفارش کپی شد");
+ }catch(e){
+  document.getElementById("orderText").select();
+  document.execCommand("copy");
+  showToast("متن سفارش کپی شد");
+ }
+}
+
+function openModal(id){document.getElementById(id).classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function closeOnBackdrop(event,id){if(event.target.id===id)closeModal(id)}
+function showToast(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),2300);
+}
+
+renderProducts();
+updateCart();
 </script>
 </body>
-  </html>
-
+</html>
