@@ -216,7 +216,7 @@ const products = [
 {id:7,name:"ونس مردانه",category:"ونس",price:1970000,image:"https://cdn.shopify.com/s/files/1/0603/3031/1875/files/main-square_e4848162-b586-4ca3-9b82-22d13274bd40.jpg?v=1705990101",colors:[
 ["مشکی",{40:2,41:1,42:1,43:1,44:2}],["سفید",{40:1,41:2,42:2,44:2}]],colorImages:{"مشکی":"https://cdn.shopify.com/s/files/1/0603/3031/1875/files/main-square_e4848162-b586-4ca3-9b82-22d13274bd40.jpg?v=1705990101"}},
 {id:8,name:"ونس زنانه",category:"ونس",price:1670000,image:"https://img.91app.com/webapi/imagesV3/Original/SalePage/7715611/1/639113257275100000?quality=90&v=1",colors:[
-["مشکی",{38:1}],["مشکی سفید",{38:2,39:1}]],colorImages:{"مشکی":"https://img.91app.com/webapi/imagesV3/Original/SalePage/7715611/1/639113257275100000?quality=90&v=1","مشکی سفید":"https://img.91app.com/webapi/imagesV3/Original/SalePage/7715611/1/639113257275100000?quality=90&v=1"}},
+["مشکی",{38:1}],["مشکی سفید",{38:2,39:1}]],colorImages:{"مشکی":"https://img.91app.com/webapi/imagesV3/Original/SalePage/7715611/1/639113257275100000?quality=90&v=1"}},
 {id:9,name:"نیوبالانس ۵۳۰ مردانه",category:"نیوبالانس",price:1740000,image:"https://newbalance.com.co/cdn/shop/files/MR530EMA-1.jpg?v=1757019218",colors:[
 ["سفید",{43:1}],["مشکی",{41:1,42:2,43:2,44:1}]],colorImages:{"سفید":"https://newbalance.com.co/cdn/shop/files/MR530EMA-1.jpg?v=1757019218","مشکی":"https://www.sneakers4u.nl/img/images/2023/07/17/new-balance-530-black-mr530fb1.webp"}},
 {id:10,name:"نیوبالانس ۵۳۰ زنانه",category:"نیوبالانس",price:1670000,image:"https://media-www.sportchek.ca/product/div-05-footwear/dpt-80-footwear/sdpt-02-womens/334546416/new-balance-women-s-530-shoes-65ee643d-12e0-4a22-8041-ae279cd653ce-jpgrendition.jpg?imdensity=1&impolicy=gZoom&imwidth=1244",colors:[
@@ -261,11 +261,15 @@ function renderProducts(){
  <button class="view-btn" onclick="openProduct(${p.id})">انتخاب رنگ و سایز</button>
  </div></article>`).join("")||'<p class="empty">محصولی پیدا نشد.</p>';
 }
+function colorPhoto(p,index){
+ const color=p.colors[index][0];
+ return (p.colorImages&&p.colorImages[color])||"https://placehold.co/900x650/182018/9cff35?text="+encodeURIComponent("عکس این رنگ به‌زودی");
+}
 function openProduct(id){
  selectedProduct=products.find(p=>p.id===id);selectedColor=0;selectedSize=null;quantity=1;
  document.getElementById("modalName").textContent=selectedProduct.name;
  document.getElementById("modalPrice").textContent=money(selectedProduct.price);
- document.getElementById("modalImg").src=(selectedProduct.colorImages&&selectedProduct.colorImages[selectedProduct.colors[selectedColor][0]])||selectedProduct.image;
+ document.getElementById("modalImg").src=colorPhoto(selectedProduct,selectedColor);
  document.getElementById("qty").textContent=digits(quantity);
  renderOptions();
  document.getElementById("productOverlay").classList.add("show");
@@ -277,7 +281,7 @@ function renderOptions(){
  document.getElementById("sizeOptions").innerHTML=sizes.map(s=>{const left=availableStock(p,selectedColor,s);return `<button class="option ${selectedSize===s?"selected":""}" ${left===0?"disabled":""} onclick="chooseSize(${s})">${digits(s)}</button>`}).join("");
  document.getElementById("available").textContent=selectedSize?(digits(availableStock(p,selectedColor,selectedSize))+" جفت از این سایز موجود است"):"ابتدا رنگ و سایز را انتخاب کن";
 }
-function chooseColor(i){selectedColor=i;selectedSize=null;quantity=1;document.getElementById("qty").textContent=digits(quantity);document.getElementById("modalImg").src=(selectedProduct.colorImages&&selectedProduct.colorImages[selectedProduct.colors[selectedColor][0]])||selectedProduct.image;renderOptions()}
+function chooseColor(i){selectedColor=i;selectedSize=null;quantity=1;document.getElementById("qty").textContent=digits(quantity);document.getElementById("modalImg").src=colorPhoto(selectedProduct,selectedColor);renderOptions()}
 function chooseSize(s){selectedSize=s;quantity=1;document.getElementById("qty").textContent=digits(quantity);renderOptions()}
 function changeQty(n){
  if(!selectedProduct||selectedSize===null)return;
