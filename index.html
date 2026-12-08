@@ -157,7 +157,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 </section>
 
 <section class="section" id="products">
- <div class="section-head"><h2>محصولات <span>TIK SHOP</span></h2></div>
+ <div class="section-head"><h2>محصولات <span>TIK SHOP</span></h2><span id="productCount" class="stock" aria-live="polite"></span></div>
  <input class="search" id="search" placeholder="🔎 جست‌وجوی مدل کفش..." oninput="renderProducts()">
  <div class="filters" id="filters"></div>
  <div class="grid" id="productGrid"></div>
@@ -249,7 +249,8 @@ function renderFilters(){
 function setFilter(c){activeFilter=c;renderFilters();renderProducts()}
 function renderProducts(){
  const q=document.getElementById("search").value.trim().toLowerCase();
- const list=products.filter(p=>(activeFilter==="همه"||p.category===activeFilter)&&p.name.toLowerCase().includes(q));
+ const list=products.filter(p=>(activeFilter==="همه"||p.category===activeFilter)&&(!q||[p.name,p.category,...p.colors.map(c=>c[0])].join(" ").toLowerCase().includes(q)));
+ document.getElementById("productCount").textContent=digits(list.length)+" مدل";
  document.getElementById("productGrid").innerHTML=list.map(p=>`
  <article class="product">
  <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/600x450/182018/9cff35?text=TIK+SHOP'">
@@ -278,7 +279,7 @@ function renderOptions(){
  const p=selectedProduct,c=p.colors[selectedColor];
  document.getElementById("colorOptions").innerHTML=p.colors.map((x,i)=>`<button class="option ${i===selectedColor?"selected":""}" onclick="chooseColor(${i})">${x[0]}</button>`).join("");
  const sizes=Object.keys(c[1]).map(Number).sort((a,b)=>a-b);
- document.getElementById("sizeOptions").innerHTML=sizes.map(s=>{const left=availableStock(p,selectedColor,s);return `<button class="option ${selectedSize===s?"selected":""}" ${left===0?"disabled":""} onclick="chooseSize(${s})">${digits(s)}</button>`}).join("");
+ document.getElementById("sizeOptions").innerHTML=sizes.length?sizes.map(s=>{const left=availableStock(p,selectedColor,s);return `<button class="option ${selectedSize===s?"selected":""}" ${left===0?"disabled":""} onclick="chooseSize(${s})">${digits(s)}</button>`}).join(""):'<span class="stock">فعلاً موجودی این رنگ ثبت نشده است.</span>';
  document.getElementById("available").textContent=selectedSize?(digits(availableStock(p,selectedColor,selectedSize))+" جفت از این سایز موجود است"):"ابتدا رنگ و سایز را انتخاب کن";
 }
 function chooseColor(i){selectedColor=i;selectedSize=null;quantity=1;document.getElementById("qty").textContent=digits(quantity);document.getElementById("modalImg").src=colorPhoto(selectedProduct,selectedColor);renderOptions()}
@@ -329,6 +330,7 @@ function checkout(){
   navigator.clipboard.writeText(text).then(()=>alert("اطلاعات سفارش کپی شد. حالا می‌توانی آن را برای فروشگاه ارسال کنی.")).catch(()=>prompt("متن سفارش را کپی کن:",text));
  }else prompt("متن سفارش را کپی کن:",text);
 }
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeProduct();closeCart()}});
 renderFilters();renderProducts();updateCartCount();
 </script>
 </body>
