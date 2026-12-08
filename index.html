@@ -265,7 +265,7 @@ function openProduct(id){
  selectedProduct=products.find(p=>p.id===id);selectedColor=0;selectedSize=null;quantity=1;
  document.getElementById("modalName").textContent=selectedProduct.name;
  document.getElementById("modalPrice").textContent=money(selectedProduct.price);
- document.getElementById("modalImg").src=selectedProduct.image;
+ document.getElementById("modalImg").src=(selectedProduct.colorImages&&selectedProduct.colorImages[selectedProduct.colors[selectedColor][0]])||selectedProduct.image;
  document.getElementById("qty").textContent=digits(quantity);
  renderOptions();
  document.getElementById("productOverlay").classList.add("show");
@@ -277,7 +277,7 @@ function renderOptions(){
  document.getElementById("sizeOptions").innerHTML=sizes.map(s=>{const left=availableStock(p,selectedColor,s);return `<button class="option ${selectedSize===s?"selected":""}" ${left===0?"disabled":""} onclick="chooseSize(${s})">${digits(s)}</button>`}).join("");
  document.getElementById("available").textContent=selectedSize?(digits(availableStock(p,selectedColor,selectedSize))+" جفت از این سایز موجود است"):"ابتدا رنگ و سایز را انتخاب کن";
 }
-function chooseColor(i){selectedColor=i;selectedSize=null;quantity=1;document.getElementById("qty").textContent=digits(quantity);renderOptions()}
+function chooseColor(i){selectedColor=i;selectedSize=null;quantity=1;document.getElementById("qty").textContent=digits(quantity);document.getElementById("modalImg").src=(selectedProduct.colorImages&&selectedProduct.colorImages[selectedProduct.colors[selectedColor][0]])||selectedProduct.image;renderOptions()}
 function chooseSize(s){selectedSize=s;quantity=1;document.getElementById("qty").textContent=digits(quantity);renderOptions()}
 function changeQty(n){
  if(!selectedProduct||selectedSize===null)return;
