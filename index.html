@@ -5,7 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090c09">
-<title>TIK SHOP | تیک شاپ</title>
+<meta name="description" content="تیک شاپ؛ خرید کتونی و کفش اسپرت اقتصادی، شیک و روزمره با قیمت مناسب. انتخاب رنگ و سایز و ثبت سفارش آسان.">
+<meta name="keywords" content="تیک شاپ, کتونی, کفش اسپرت, جردن, نایکی, نیوبالانس, ونس">
+<meta property="og:title" content="TIK SHOP | تیک شاپ">
+<meta property="og:description" content="کیفیت رو بپوش، هوشمندانه هزینه کن!">
+<title>TIK SHOP | خرید کتونی و کفش اسپرت</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
 :root{--bg:#090c09;--panel:#111711;--green:#9cff35;--muted:#9ba49a;--line:#283128}
@@ -69,7 +73,65 @@ footer strong{color:var(--green)}
 .cart-item button{background:#492323;color:#ffb5b5;border:0;border-radius:7px;padding:5px 8px}
 .total{font-size:19px;font-weight:900;color:var(--green);margin:18px 0}
 .empty{text-align:center;color:var(--muted);padding:25px}
+
+/* TIK SHOP storefront refinement */
+::selection{background:var(--green);color:#101510}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+.nav{max-width:1320px}
+.logo{font-size:27px;letter-spacing:1.5px}
+.cart-btn{box-shadow:0 6px 22px #9cff3525;transition:.2s}
+.cart-btn:hover,.green-btn:hover{transform:translateY(-2px);box-shadow:0 9px 26px #9cff3540}
+.hero{max-width:1320px;margin:30px auto 42px}
+.hero-inner{min-height:360px;border-radius:28px;background:linear-gradient(115deg,#080b08 0%,#111b11 54%,#263c20 100%);box-shadow:0 22px 65px #0006}
+.hero-inner:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:.55}
+.hero-content{padding:clamp(24px,5vw,58px);max-width:680px}
+.hero h1{font-weight:900;letter-spacing:-1px}
+.hero p{font-size:15px;max-width:440px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px}
+.eyebrow:before{content:"";width:22px;height:2px;background:var(--green)}
+.green-btn{padding:13px 22px;box-shadow:0 6px 22px #9cff3520}
+.section{max-width:1320px;margin:42px auto}
+.section-head{margin-bottom:20px}
+.section-head h2{font-weight:900}
+.search{min-height:52px;background:#101610;border-color:#303b30}
+.filters{scrollbar-width:thin;scrollbar-color:#506348 transparent}
+.filter{transition:.18s}
+.filter:hover{border-color:var(--green)}
+.grid{gap:18px}
+.product{border-radius:20px;background:linear-gradient(155deg,#151d15,#0f140f);box-shadow:0 8px 26px #0002}
+.product img{object-fit:contain;padding:8px;background:radial-gradient(ellipse at center,#293629,#141b14 72%);transition:transform .35s}
+.product:hover img{transform:scale(1.035)}
+.product-info{padding:15px}
+.product h3{font-size:14px;line-height:1.8}
+.price{font-variant-numeric:tabular-nums}
+.view-btn{transition:.18s}
+.stock{line-height:1.8}
+.tag{font-weight:700}
+footer{background:linear-gradient(180deg,transparent,#111811);padding:38px 5%}
+.overlay{backdrop-filter:blur(7px)}
+.modal{box-shadow:0 25px 90px #0009}
+.option{transition:.15s}
+.option:not(:disabled):hover{border-color:var(--green)}
+.add-btn{box-shadow:0 7px 22px #9cff3520;transition:.18s}
+.add-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product img{height:180px}}
+@media(max-width:600px){
+ .hero{margin:16px auto 28px}
+ .hero-inner{min-height:300px;border-radius:20px}
+ .hero-content{padding:24px 20px}
+ .hero-art{width:50%;opacity:.32}
+ .section{margin:30px auto}
+ .grid{gap:11px}
+ .product{border-radius:15px}
+ .product img{height:150px;padding:5px}
+ .product-info{padding:11px}
+ .product h3{min-height:44px}
+ .view-btn{padding:9px 5px;font-size:12px}
+ .modal{padding:15px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product img{height:155px}.product-info{padding:10px}.product h3{font-size:12px}.price{font-size:15px}.hero-inner{min-height:280px}.hero-content{padding:23px}.hero-art{width:45%;opacity:.45}}
 </style>
 </head>
@@ -176,7 +238,9 @@ let selectedProduct=null,selectedColor=0,selectedSize=null,quantity=1;
 let cart=JSON.parse(localStorage.getItem("tikshop-cart")||"[]");
 const money=n=>n.toLocaleString("fa-IR")+" تومان";
 const digits=n=>Number(n).toLocaleString("fa-IR");
-const stockOf=p=>p.colors.reduce((sum,c)=>sum+Object.values(c[1]).reduce((a,b)=>a+b,0),0);
+const cartQty=(productId,color,size)=>cart.filter(x=>x.id===productId&&x.color===color&&Number(x.size)===Number(size)).reduce((n,x)=>n+x.qty,0);
+const availableStock=(p,colorIndex,size)=>Math.max(0,(p.colors[colorIndex][1][size]||0)-cartQty(p.id,p.colors[colorIndex][0],size));
+const stockOf=p=>p.colors.reduce((sum,c,i)=>sum+Object.keys(c[1]).reduce((n,s)=>n+availableStock(p,i,Number(s)),0),0);
 
 function renderFilters(){
  const cats=["همه","جردن","نایکی","نیوبالانس","ونس","اسپرت"];
@@ -209,28 +273,27 @@ function openProduct(id){
 function renderOptions(){
  const p=selectedProduct,c=p.colors[selectedColor];
  document.getElementById("colorOptions").innerHTML=p.colors.map((x,i)=>`<button class="option ${i===selectedColor?"selected":""}" onclick="chooseColor(${i})">${x[0]}</button>`).join("");
- const sizes=[37,38,39,40,41,42,43,44];
- document.getElementById("sizeOptions").innerHTML=sizes.map(s=>`<button class="option ${selectedSize===s?"selected":""}" ${!c[1][s]?"disabled":""} onclick="chooseSize(${s})">${digits(s)}</button>`).join("");
- document.getElementById("available").textContent=selectedSize?(digits(c[1][selectedSize]||0)+" جفت از این سایز موجود است"):"ابتدا رنگ و سایز را انتخاب کن";
+ const sizes=Object.keys(c[1]).map(Number).sort((a,b)=>a-b);
+ document.getElementById("sizeOptions").innerHTML=sizes.map(s=>{const left=availableStock(p,selectedColor,s);return `<button class="option ${selectedSize===s?"selected":""}" ${left===0?"disabled":""} onclick="chooseSize(${s})">${digits(s)}</button>`}).join("");
+ document.getElementById("available").textContent=selectedSize?(digits(availableStock(p,selectedColor,selectedSize))+" جفت از این سایز موجود است"):"ابتدا رنگ و سایز را انتخاب کن";
 }
 function chooseColor(i){selectedColor=i;selectedSize=null;quantity=1;document.getElementById("qty").textContent=digits(quantity);renderOptions()}
 function chooseSize(s){selectedSize=s;quantity=1;document.getElementById("qty").textContent=digits(quantity);renderOptions()}
 function changeQty(n){
  if(!selectedProduct||selectedSize===null)return;
- const available=selectedProduct.colors[selectedColor][1][selectedSize]||0;
+ const available=availableStock(selectedProduct,selectedColor,selectedSize);
  quantity=Math.max(1,Math.min(available,quantity+n));
  document.getElementById("qty").textContent=digits(quantity);
 }
 function closeProduct(){document.getElementById("productOverlay").classList.remove("show")}
 function addToCart(){
  if(selectedSize===null){alert("لطفاً رنگ و سایز را انتخاب کن.");return}
- const p=selectedProduct,c=p.colors[selectedColor],available=c[1][selectedSize]||0;
+ const p=selectedProduct,c=p.colors[selectedColor],available=availableStock(p,selectedColor,selectedSize);
  if(quantity>available){alert("موجودی این سایز کافی نیست.");return}
  const key=p.id+"-"+selectedColor+"-"+selectedSize;
  const old=cart.find(x=>x.key===key);
  if(old)old.qty+=quantity;
  else cart.push({key,id:p.id,name:p.name,color:c[0],size:selectedSize,price:p.price,qty:quantity});
- c[1][selectedSize]-=quantity;
  saveCart();closeProduct();renderProducts();
 }
 function saveCart(){localStorage.setItem("tikshop-cart",JSON.stringify(cart));updateCartCount()}
@@ -249,8 +312,7 @@ function removeCart(key){
  const item=cart.find(x=>x.key===key);
  if(item){
   const p=products.find(p=>p.id===item.id);
-  const c=p.colors.find(c=>c[0]===item.color);
-  c[1][item.size]=(c[1][item.size]||0)+item.qty;
+  // Inventory is derived from the original stock minus quantities in the cart.
  }
  cart=cart.filter(x=>x.key!==key);saveCart();renderCart();renderProducts();
 }
