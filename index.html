@@ -184,12 +184,12 @@ const products = [
 {id:10,name:"نیوبالانس ۵۳۰ زنانه",category:"نیوبالانس",price:1670000,image:"images/new-balance-530-women-01.jpg",colors:[
 ["طوسی",{37:2,38:3,39:2,40:2},"images/new-balance-530-women-01.jpg"],
 ["سفید",{38:3,39:1,40:3},"images/new-balance-530-women-02.jpg"]]},
-{id:11,name:"نایکی V2K زنانه",category:"نایکی",price:1740000,image:"images/nike-v2k-01.jpg",colors:[
+{id:11,name:"نایکی V2K زنانه",category:"نایکی",price:1740000,image:"images/nike-v2k-01.jpg",cardImage:"https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/a1acdcda-d96d-4f21-97f1-1ca863966d41/W%2BNIKE%2BV2K%2BRUN.png",colors:[
 ["مشکی سفید براق",{38:2,39:3,40:2,41:2},"images/nike-v2k-01.jpg"],
 ["طوسی صورتی",{38:1,39:1,40:2,41:2},"images/nike-v2k-02.jpg"],
 ["سفید طوسی",{38:1,40:1,41:1},"images/nike-v2k-03.jpg"],
 ["سفید مشکی",{38:2,39:2,40:2,41:2},"images/nike-v2k-04.jpg"]]},
-{id:12,name:"نایکی V5K زنانه",category:"نایکی",price:1740000,image:"images/nike-v5k-01.jpg",colors:[
+{id:12,name:"نایکی V5K زنانه",category:"نایکی",price:1740000,image:"images/nike-v5k-01.jpg",cardImage:"https://www.nike.com.kw/dw/image/v2/BDVB_PRD/on/demandware.static/-/Sites-akeneo-master-catalog/default/dw411668ee/nk/921/4/5/9/8/5/92145985_79f6_46b0_bcf9_69482c9cfb59.jpg",colors:[
 ["سفید طوسی",{37:4,38:4,39:2,40:4},"images/nike-v5k-01.jpg"],
 ["سفید نقره‌ای مشکی",{37:2,38:2,39:1,40:2},"images/nike-v5k-02.jpg"]]},
 {id:13,name:"جردن بدون ساق زنانه",category:"جردن",price:1740000,image:"images/jordan-low-women-01.jpg",colors:[
@@ -219,7 +219,7 @@ function renderProducts(){
  const list=products.filter(p=>(activeFilter==="همه"||p.category===activeFilter)&&p.name.toLowerCase().includes(q));
  document.getElementById("productGrid").innerHTML=list.map(p=>`
  <article class="product">
- <img src="${photoForColor(p,0)}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/600x450/182018/9cff35?text=TIK+SHOP'">
+ <img src="${p.cardImage||photoForColor(p,0)}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/600x450/182018/9cff35?text=TIK+SHOP'">
  <div class="product-info">
  <span class="tag">${p.category}</span>
  <h3>${p.name}</h3>
