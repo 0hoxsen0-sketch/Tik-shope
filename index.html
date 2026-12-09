@@ -90,7 +90,7 @@ footer strong{color:var(--green)}
    <p>استایل خاص، قیمت اقتصادی و انتخابی راحت برای هر روزت.</p>
    <a href="#products"><button class="green-btn">مشاهده محصولات</button></a>
   </div>
-  <img class="hero-art" src="https://images.unsplash.com/photo-1704949834515-e9d11a0ceb9a?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=85&w=1600" alt="کتونی جردن تراویس اسکات زیتونی" loading="eager">
+  <img class="hero-art" src="20261206_033213_0000.png" onerror="this.style.display='none'" alt="TIK SHOP">
  </div>
 </section>
 
@@ -207,7 +207,7 @@ let cart=JSON.parse(localStorage.getItem("tikshop-cart")||"[]");
 const money=n=>n.toLocaleString("fa-IR")+" تومان";
 const digits=n=>Number(n).toLocaleString("fa-IR");
 const stockOf=p=>p.colors.reduce((sum,c)=>sum+Object.values(c[1]).reduce((a,b)=>a+b,0),0);
-function photoForColor(p,index=0){return (p.colors[index]&&p.colors[index][2]) || "https://placehold.co/600x450/182018/9cff35?text=Image+Soon";}
+function photoForColor(p,index=0){return (p.colors[index]&&p.colors[index][2]) || p.image || "https://placehold.co/600x450/182018/9cff35?text=Image+Soon";}
 
 function renderFilters(){
  const cats=["همه","جردن","نایکی","نیوبالانس","ونس","اسپرت"];
