@@ -27,7 +27,7 @@ header{position:sticky;top:0;z-index:20;background:#090c09ed;backdrop-filter:blu
 .hero h1{font-size:clamp(22px,3.2vw,38px);line-height:1.55;margin:12px 0}
 .hero h1 span{color:var(--green)}
 .hero p{color:#c3ccc2;line-height:1.85;font-size:clamp(13px,1.5vw,16px)}
-.hero-art{position:absolute;left:0;bottom:0;top:auto;width:32%;height:43%;max-height:none;object-fit:contain;object-position:left bottom;transform:none;opacity:1;filter:drop-shadow(0 8px 12px #000);z-index:1;border:0;display:block}
+.hero-art{position:absolute;left:0;bottom:0;top:auto;width:80%;height:85%;max-height:none;object-fit:contain;object-position:left bottom;transform:none;opacity:1;filter:drop-shadow(0 8px 12px #000);z-index:1;border:0;display:block}
 .section{max-width:1200px;margin:35px auto;padding:0 5%}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
 .section-head h2{font-size:22px;margin:0}
@@ -70,7 +70,7 @@ footer strong{color:var(--green)}
 .total{font-size:19px;font-weight:900;color:var(--green);margin:18px 0}
 .empty{text-align:center;color:var(--muted);padding:25px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product img{height:180px}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product img{height:155px}.product-info{padding:10px}.product h3{font-size:12px}.price{font-size:15px}.hero-inner{height:360px;min-height:0}.hero-content{box-sizing:border-box;padding:20px 18px 125px;width:100%;max-width:none;margin:0;justify-content:flex-start;align-items:stretch;gap:0}.hero .eyebrow{font-size:10px;letter-spacing:1px;line-height:1.5}.hero h1{font-size:23px;line-height:1.55;margin:10px 0}.hero p{font-size:13px;line-height:1.75;margin:5px 0 10px}.hero .green-btn{font-size:12px;padding:10px 12px;border-radius:10px;white-space:nowrap}.hero-art{width:36%;height:35%;left:0;bottom:0;top:auto;object-fit:contain;object-position:left bottom;transform:none}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product img{height:155px}.product-info{padding:10px}.product h3{font-size:12px}.price{font-size:15px}.hero-inner{height:360px;min-height:0}.hero-content{box-sizing:border-box;padding:20px 18px 125px;width:100%;max-width:none;margin:0;justify-content:flex-start;align-items:stretch;gap:0}.hero .eyebrow{font-size:10px;letter-spacing:1px;line-height:1.5}.hero h1{font-size:23px;line-height:1.55;margin:10px 0}.hero p{font-size:13px;line-height:1.75;margin:5px 0 10px}.hero .green-btn{font-size:12px;padding:10px 12px;border-radius:10px;white-space:nowrap}.hero-art{width:90%;height:75%;left:0;bottom:0;top:auto;object-fit:contain;object-position:left bottom;transform:none}}
 </style>
 </head>
 <body>
@@ -174,7 +174,7 @@ const products = [
 ["سفید سورمه‌ای",{}]]},
 {id:7,name:"ونس مردانه",category:"ونس",price:1970000,image:"images/vans-mens-black-white.jpg",cardImage:"https://palmisleskateshop.com/cdn/shop/files/VN000D3H_Y28_HEROcopy-Photoroom_2048x2048.png?v=1781022814",colors:[
 ["مشکی",{40:2,41:1,42:1,43:1,44:2},"images/vans-mens-black-white.jpg"],
-["سفید",{40:1,41:2,42:2,44:2}]]},
+["سفید",{40:1,41:2,42:2,44:2},"https://palmisleskateshop.com/cdn/shop/files/VN000D3H_Y28_HEROcopy-Photoroom_2048x2048.png?v=1781022814"]]},
 {id:8,name:"نایکی SB چاپان مردانه",category:"نایکی",price:2090000,image:"images/nike-sb-chapan-01.jpg",cardImage:"https://destroyshop.ru/images/detailed/11899/d291f962991711ec898fac1f6b72b910_ecc0f1eb9a5b11ec898fac1f6b72b910.png",colors:[
 ["سفید",{41:1,42:2,43:2,44:1},"images/nike-sb-chapan-01.jpg"],
 ["مشکی",{41:1,42:3,43:2,44:2},"images/nike-sb-chapan-02.jpg"]]},
@@ -195,7 +195,7 @@ const products = [
 {id:13,name:"جردن بدون ساق زنانه",category:"جردن",price:1740000,image:"images/jordan-low-women-01.jpg",cardImage:"https://static.nike.com/a/images/t_PDP_1728_v1/f_auto%2Cq_auto%3Aeco%2Cc_scale%2Cw_300%2Cu_126ab356-44d8-4a06-89b4-fcdcc8df0245%2Cc_scale%2Cfl_relative%2Cw_1.0%2Ch_1.0%2Cfl_layer_apply/8076715c-1a85-44b3-8396-98a598b66bbe/WMNS%2BAIR%2BJORDAN%2B1%2BLOW.png",colors:[
 ["سفید قرمز",{38:1,39:1,40:1},"images/jordan-low-women-01.jpg"],
 ["سفید آبی",{38:2},"images/jordan-low-women-02.jpg"]]},
-{id:14,name:"کتونی اسپرت مردانه",category:"اسپرت",price:1740000,image:"images/mens-sport-shoe-unconfirmed-02.jpg",cardImage:"https://cdn.webshopapp.com/shops/50249/files/354777677/mens-sneaker-oostduin-black-white.jpg",colors:[
+{id:14,name:"کتونی اسپرت مردانه",category:"اسپرت",price:1740000,image:"",cardImage:"",colors:[
 ["مشکی سفید",{41:1,42:1,43:2}],["سفید",{43:1},"images/mens-sport-shoe-unconfirmed-02.jpg"]]},
 {id:15,name:"نیوبالانس ۹۰۶۰ مردانه",category:"نیوبالانس",price:1270000,image:"images/new-balance-9060-mens-white.jpg",cardImage:"https://flowerkickz.gr/cdn/shop/files/flowerkickz-New_Balance_9060_Triple_White-U9060NRJ.jpg?v=1733114483",colors:[
 ["سفید",{41:1,42:5,43:5},"images/new-balance-9060-mens-white.jpg"]]}
@@ -207,7 +207,7 @@ let cart=JSON.parse(localStorage.getItem("tikshop-cart")||"[]");
 const money=n=>n.toLocaleString("fa-IR")+" تومان";
 const digits=n=>Number(n).toLocaleString("fa-IR");
 const stockOf=p=>p.colors.reduce((sum,c)=>sum+Object.values(c[1]).reduce((a,b)=>a+b,0),0);
-function photoForColor(p,index=0){return (p.colors[index]&&p.colors[index][2]) || p.image || "https://placehold.co/600x450/182018/9cff35?text=Image+Soon";}
+function photoForColor(p,index=0){return (p.colors[index]&&p.colors[index][2]) || p.image || ""; }
 
 function renderFilters(){
  const cats=["همه","جردن","نایکی","نیوبالانس","ونس","اسپرت"];
@@ -219,7 +219,7 @@ function renderProducts(){
  const list=products.filter(p=>(activeFilter==="همه"||p.category===activeFilter)&&p.name.toLowerCase().includes(q));
  document.getElementById("productGrid").innerHTML=list.map(p=>`
  <article class="product">
- <img src="${p.cardImage||photoForColor(p,0)}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/600x450/182018/9cff35?text=TIK+SHOP'">
+ <img style="${p.id===14?"display:none":""}" src="${p.cardImage||photoForColor(p,0)}" alt="${p.name}" loading="lazy">
  <div class="product-info">
  <span class="tag">${p.category}</span>
  <h3>${p.name}</h3>
@@ -232,7 +232,7 @@ function openProduct(id){
  selectedProduct=products.find(p=>p.id===id);selectedColor=0;selectedSize=null;quantity=1;
  document.getElementById("modalName").textContent=selectedProduct.name;
  document.getElementById("modalPrice").textContent=money(selectedProduct.price);
- document.getElementById("modalImg").src=photoForColor(selectedProduct,selectedColor);
+ document.getElementById("modalImg").src=photoForColor(selectedProduct,selectedColor);document.getElementById("modalImg").style.display=photoForColor(selectedProduct,selectedColor)?"block":"none";
  document.getElementById("qty").textContent=digits(quantity);
  renderOptions();
  document.getElementById("productOverlay").classList.add("show");
