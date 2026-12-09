@@ -40,7 +40,7 @@ header{position:sticky;top:0;z-index:20;background:#090c09ed;backdrop-filter:blu
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .product{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s}
 .product:hover{transform:translateY(-4px);border-color:#729b4c}
-.product img{width:100%;height:210px;object-fit:cover;background:#202820;display:block}
+.product img{width:100%;height:210px;object-fit:contain;background:#fff;display:block;padding:8px}
 .product-info{padding:13px}
 .product h3{font-size:14px;margin:0 0 8px;min-height:42px}
 .price{color:var(--green);font-size:17px;font-weight:900}
@@ -55,7 +55,7 @@ footer strong{color:var(--green)}
 .modal{background:#111711;border:1px solid #344234;border-radius:20px;width:min(520px,100%);max-height:90vh;overflow:auto;padding:18px}
 .modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .close{background:#293229;border:0;color:white;border-radius:9px;padding:7px 12px}
-.modal-img{width:100%;height:240px;object-fit:cover;border-radius:13px;margin:12px 0}
+.modal-img{width:100%;height:240px;object-fit:contain;background:#fff;border-radius:13px;margin:12px 0;padding:8px}
 .modal h2{font-size:20px;margin:5px 0}
 .field-label{display:block;color:#c5cec4;font-size:13px;margin:15px 0 7px}
 .options{display:flex;gap:7px;flex-wrap:wrap}
@@ -139,35 +139,35 @@ footer strong{color:var(--green)}
 
 <script>
 const products = [
-{id:1,name:"جردن وان میانه ۱",category:"جردن",price:1640000,image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?w=700",colors:[
+{id:1,name:"جردن وان میانه ۱",category:"جردن",price:1640000,image:"https://www.sneakersnstuff.com/cdn/shop/files/AURORA_DQ8426-132_PHSRH000-2000__40815.1715686968.1280.1280.jpg?v=1749720451",colors:[
 ["مشکی بنفش براق",{39:1,40:1}],["سفید مشکی",{38:1,39:3,40:3}],["مشکی آبی",{37:1,38:2,39:3,40:2}],["سفید آبی",{38:2,39:2,40:1}],["مشکی سفید",{37:1,38:1,39:3,40:3}],["مشکی",{38:2,39:2,40:2}],["طوسی",{37:1,38:1,39:2}],["آبی بنفش",{37:1,39:1,40:1}],["مشکی قرمز براق",{37:2}],["مشکی قرمز",{37:1,38:1,39:2,40:1}]]},
-{id:2,name:"جردن وان میانه ۲",category:"جردن",price:1740000,image:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=700",colors:[
+{id:2,name:"جردن وان میانه ۲",category:"جردن",price:1740000,image:"https://assets-global.website-files.com/64a86d230c3e07ee19a9191b/64a86d240c3e07ee19a97a9a_5.jpg",colors:[
 ["کرم قهوه‌ای",{39:1}],["سفید سورمه‌ای",{38:2}],["سفید قرمز",{38:1,39:1,40:1}],["سبز مشکی",{}],["سفید مشکی",{37:2,38:2,39:2,40:2}],["سفید آبی",{37:2,38:2,39:2,40:2}]]},
-{id:3,name:"جردن وان میانه ۳",category:"جردن",price:1870000,image:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=700",colors:[
+{id:3,name:"جردن وان میانه ۳",category:"جردن",price:1870000,image:"https://www.nike.ae/dw/image/v2/BDVB_PRD/on/demandware.static/-/Sites-akeneo-master-catalog/default/dwfcc259e5/nk/90c/2/6/2/4/1/90c26241_ba8e_48be_bd16_30c1cbc8e95b.png?sh=2000&sm=fit&sw=2000",colors:[
 ["سفید قرمز",{37:1,39:1,40:1}],["سفید آبی آسمانی",{40:1}],["مشکی صورتی",{40:2}],["صورتی آبی پاستیلی",{40:1}]]},
-{id:4,name:"جردن تراویس مردانه",category:"جردن",price:2070000,image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?w=700&sat=-35",colors:[
+{id:4,name:"جردن تراویس مردانه",category:"جردن",price:2070000,image:"https://sneakersafe.co.uk/cdn/shop/products/travisscottlowreversemocha.webp?v=1658402174",colors:[
 ["قهوه‌ای",{41:2,42:2,43:2,44:2}],["سفید مشکی دیور",{41:2,42:2,43:1,44:2}],["سفید سورمه‌ای قرمز",{41:2,42:2,43:2,44:1}]]},
-{id:5,name:"جردن وان مردانه",category:"جردن",price:1740000,image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=700",colors:[
+{id:5,name:"جردن وان مردانه",category:"جردن",price:1740000,image:"https://images-beta.laced.com/products/a87a9a4e-8ea7-40bd-b94b-a37fbcd864da.jpg?width=3840",colors:[
 ["سفید",{41:1,42:1,43:1,44:2}],["مشکی سفید",{}]]},
-{id:6,name:"جردن تراویس بدون ساق مردانه",category:"جردن",price:1998000,image:"https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=700",colors:[
+{id:6,name:"جردن تراویس بدون ساق مردانه",category:"جردن",price:1998000,image:"https://media.endclothing.com/end-features/f_auto%2Cq_auto%3Aeco%2Cw_1600/prodfeatures/ZvKUMbVsGrYSv0kq_DM7866-200_launches_hero_landscape_1.jpg?auto=format%2Ccompress",colors:[
 ["مشکی طوسی",{41:2,42:2,43:2,44:2}],["سفید سورمه‌ای",{}]]},
-{id:7,name:"ونس مردانه",category:"ونس",price:1970000,image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=700",colors:[
+{id:7,name:"ونس مردانه",category:"ونس",price:1970000,image:"https://palmisleskateshop.com/cdn/shop/files/VN000D3H_Y28_HEROcopy-Photoroom_2048x2048.png?v=1781022814",colors:[
 ["مشکی",{40:2,41:1,42:1,43:1,44:2}],["سفید",{40:1,41:2,42:2,44:2}]]},
 {id:8,name:"ونس چاپان زنانه",category:"ونس",price:2090000,image:"20261206_025347_0000.png",colors:[
 ["مشکی",{}],["سفید",{}]]},
-{id:9,name:"نیوبالانس ۵۳۰ مردانه",category:"نیوبالانس",price:1740000,image:"https://images.unsplash.com/photo-1539185441755-769473a23570?w=700",colors:[
+{id:9,name:"نیوبالانس ۵۳۰ مردانه",category:"نیوبالانس",price:1740000,image:"https://vuoplug.fi/cdn/shop/files/5c1256f19f4f5c6d3002cafa7c1fb552.webp?v=1728901025&width=1333",colors:[
 ["سفید",{43:1}],["مشکی",{41:1,42:2,43:2,44:1}]]},
-{id:10,name:"نیوبالانس ۵۳۰ زنانه",category:"نیوبالانس",price:1670000,image:"https://images.unsplash.com/photo-1539185441755-769473a23570?w=700&sat=-40",colors:[
+{id:10,name:"نیوبالانس ۵۳۰ زنانه",category:"نیوبالانس",price:1670000,image:"https://op.gomagcdn.ro/domains/escapesport.ro/files/product/original/new-balance-530-mr530ck-328400.jpg",colors:[
 ["سفید",{38:3,39:1,40:3}],["طوسی",{37:2,38:3,39:2,40:2}]]},
-{id:11,name:"نایکی V2K زنانه",category:"نایکی",price:1740000,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",colors:[
+{id:11,name:"نایکی V2K زنانه",category:"نایکی",price:1740000,image:"https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d%2Cc_scale%2Cfl_relative%2Cw_1.0%2Ch_1.0%2Cfl_layer_apply/a1acdcda-d96d-4f21-97f1-1ca863966d41/W%2BNIKE%2BV2K%2BRUN.png",colors:[
 ["طوسی صورتی",{38:1,39:1,40:2,41:2}],["سفید مشکی",{38:2,39:2,40:2,41:2}],["مشکی سفید براق",{38:2,39:3,40:2,41:2}],["سفید طوسی",{38:1,40:1,41:1}]]},
-{id:12,name:"نایکی V5K زنانه",category:"نایکی",price:1740000,image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?w=700&sat=-65",colors:[
+{id:12,name:"نایکی V5K زنانه",category:"نایکی",price:1740000,image:"https://cdn.sneakersquad.nl/uploads/sneakers/HQ7901-101_nike-v5-rnr-wmns-white-metallic-silver_IIJHPJ.avif?bg=FFF&fit=fill&fm=webp&h=1200&pad=40&signature=4fcbbff8&trim=auto&trim-sd=1&v=1752871289&w=1200",colors:[
 ["سفید طوسی",{37:4,38:4,39:2,40:4}],["سفید نقره‌ای مشکی",{37:2,38:2,39:1,40:2}]]},
-{id:13,name:"جردن بدون ساق زنانه",category:"جردن",price:1740000,image:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=700&sat=20",colors:[
+{id:13,name:"جردن بدون ساق زنانه",category:"جردن",price:1740000,image:"https://static.nike.com/a/images/t_PDP_864_v1%2Cf_auto%2Cq_auto%3Aeco/u_126ab356-44d8-4a06-89b4-fcdcc8df0245%2Cc_scale%2Cfl_relative%2Cw_1.0%2Ch_1.0%2Cfl_layer_apply/i1-74ad2438-d647-46ae-8abd-e0806226e344/calzado-air-jordan-1-low-Vwz1ZR.png",colors:[
 ["سفید آبی",{38:2}],["سفید قرمز",{38:1,39:1,40:1}]]},
-{id:14,name:"کتونی اسپرت مردانه",category:"اسپرت",price:1740000,image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=700&sat=-50",colors:[
+{id:14,name:"کتونی اسپرت مردانه",category:"اسپرت",price:1740000,image:"https://cdn.mismishop.rs/media/rs_products/972/424606838_800366332132712_4021395586491814892_n.jpg",colors:[
 ["مشکی سفید",{41:1,42:1,43:2}],["سفید",{43:1}]]},
-{id:15,name:"نیوبالانس ۹۰۶۰ مردانه",category:"نیوبالانس",price:1270000,image:"https://images.unsplash.com/photo-1539185441755-769473a23570?w=700&sat=20",colors:[
+{id:15,name:"نیوبالانس ۹۰۶۰ مردانه",category:"نیوبالانس",price:1270000,image:"https://cdn-images.buyma.com/resizer/item/230728/0097307024/557523917/org.jpg?h=1500&w=1500",colors:[
 ["سفید",{41:1,42:5,43:5}]]}
 ];
 
