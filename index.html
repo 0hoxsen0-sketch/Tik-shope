@@ -52,10 +52,10 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 5%;text-ali
 footer strong{color:var(--green)}
 .overlay{display:none;position:fixed;inset:0;background:#000b;z-index:50;align-items:center;justify-content:center;padding:15px}
 .overlay.show{display:flex}
-.modal{background:#111711;border:1px solid #344234;border-radius:20px;width:min(520px,100%);max-height:90vh;overflow:auto;padding:18px}
+.modal{background:#111711;border:1px solid #344234;border-radius:20px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:18px}
 .modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .close{background:#293229;border:0;color:white;border-radius:9px;padding:7px 12px}
-.modal-img{width:100%;height:240px;object-fit:contain;background:#fff;border-radius:13px;margin:12px 0;padding:8px}
+.modal-img{width:100%;height:330px;max-height:48vh;object-fit:contain;object-position:center;background:linear-gradient(145deg,#fff,#f2f2f2);border:1px solid #e5e5e5;border-radius:15px;margin:14px 0;padding:3px;display:block;image-rendering:auto}
 .modal h2{font-size:20px;margin:5px 0}
 .field-label{display:block;color:#c5cec4;font-size:13px;margin:15px 0 7px}
 .options{display:flex;gap:7px;flex-wrap:wrap}
@@ -70,7 +70,7 @@ footer strong{color:var(--green)}
 .total{font-size:19px;font-weight:900;color:var(--green);margin:18px 0}
 .empty{text-align:center;color:var(--muted);padding:25px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product img{height:180px}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product img{height:155px}.product-info{padding:10px}.product h3{font-size:12px}.price{font-size:15px}.hero-inner{height:360px;min-height:0}.hero-content{box-sizing:border-box;padding:20px 18px 125px;width:100%;max-width:none;margin:0;justify-content:flex-start;align-items:stretch;gap:0}.hero .eyebrow{font-size:10px;letter-spacing:1px;line-height:1.5}.hero h1{font-size:23px;line-height:1.55;margin:10px 0}.hero p{font-size:13px;line-height:1.75;margin:5px 0 10px}.hero .green-btn{font-size:12px;padding:10px 12px;border-radius:10px;white-space:nowrap}.hero-art{width:90%;height:75%;left:0;bottom:0;top:auto;object-fit:contain;object-position:left bottom;transform:none}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product img{height:155px}.product-info{padding:10px}.product h3{font-size:12px}.price{font-size:15px}.hero-inner{height:360px;min-height:0}.hero-content{box-sizing:border-box;padding:20px 18px 125px;width:100%;max-width:none;margin:0;justify-content:flex-start;align-items:stretch;gap:0}.hero .eyebrow{font-size:10px;letter-spacing:1px;line-height:1.5}.hero h1{font-size:23px;line-height:1.55;margin:10px 0}.hero p{font-size:13px;line-height:1.75;margin:5px 0 10px}.hero .green-btn{font-size:12px;padding:10px 12px;border-radius:10px;white-space:nowrap}.hero-art{width:90%;height:75%;left:0;bottom:0;top:auto;object-fit:contain;object-position:left bottom;transform:none}.modal-img{height:300px;max-height:44vh;padding:2px}.modal{padding:14px}}
 </style>
 </head>
 <body>
@@ -244,7 +244,7 @@ function renderOptions(){
  document.getElementById("sizeOptions").innerHTML=sizes.map(s=>`<button class="option ${selectedSize===s?"selected":""}" ${!c[1][s]?"disabled":""} onclick="chooseSize(${s})">${digits(s)}</button>`).join("");
  document.getElementById("available").textContent=selectedSize?(digits(c[1][selectedSize]||0)+" جفت از این سایز موجود است"):"ابتدا رنگ و سایز را انتخاب کن";
 }
-function chooseColor(i){selectedColor=i;selectedSize=null;quantity=1;document.getElementById("qty").textContent=digits(quantity);document.getElementById("modalImg").src=photoForColor(selectedProduct,selectedColor);renderOptions()}
+function chooseColor(i){selectedColor=i;selectedSize=null;quantity=1;document.getElementById("qty").textContent=digits(quantity);const photo=photoForColor(selectedProduct,selectedColor);const img=document.getElementById("modalImg");img.style.display=photo?"block":"none";if(photo)img.src=photo;else img.removeAttribute("src");renderOptions()}
 function chooseSize(s){selectedSize=s;quantity=1;document.getElementById("qty").textContent=digits(quantity);renderOptions()}
 function changeQty(n){
  if(!selectedProduct||selectedSize===null)return;
