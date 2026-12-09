@@ -139,36 +139,66 @@ footer strong{color:var(--green)}
 
 <script>
 const products = [
-{id:1,name:"جردن وان میانه ۱",category:"جردن",price:1640000,image:"https://www.sneakersnstuff.com/cdn/shop/files/AURORA_DQ8426-132_PHSRH000-2000__40815.1715686968.1280.1280.jpg?v=1749720451",colors:[
-["مشکی بنفش براق",{39:1,40:1}],["سفید مشکی",{38:1,39:3,40:3}],["مشکی آبی",{37:1,38:2,39:3,40:2}],["سفید آبی",{38:2,39:2,40:1}],["مشکی سفید",{37:1,38:1,39:3,40:3}],["مشکی",{38:2,39:2,40:2}],["طوسی",{37:1,38:1,39:2}],["آبی بنفش",{37:1,39:1,40:1}],["مشکی قرمز براق",{37:2}],["مشکی قرمز",{37:1,38:1,39:2,40:1}]]},
-{id:2,name:"جردن وان میانه ۲",category:"جردن",price:1740000,image:"https://assets-global.website-files.com/64a86d230c3e07ee19a9191b/64a86d240c3e07ee19a97a9a_5.jpg",colors:[
-["کرم قهوه‌ای",{39:1}],["سفید سورمه‌ای",{38:2}],["سفید قرمز",{38:1,39:1,40:1}],["سبز مشکی",{}],["سفید مشکی",{37:2,38:2,39:2,40:2}],["سفید آبی",{37:2,38:2,39:2,40:2}]]},
-{id:3,name:"جردن وان میانه ۳",category:"جردن",price:1870000,image:"https://www.nike.ae/dw/image/v2/BDVB_PRD/on/demandware.static/-/Sites-akeneo-master-catalog/default/dwfcc259e5/nk/90c/2/6/2/4/1/90c26241_ba8e_48be_bd16_30c1cbc8e95b.png?sh=2000&sm=fit&sw=2000",colors:[
-["سفید قرمز",{37:1,39:1,40:1}],["سفید آبی آسمانی",{40:1}],["مشکی صورتی",{40:2}],["صورتی آبی پاستیلی",{40:1}]]},
-{id:4,name:"جردن تراویس مردانه",category:"جردن",price:2070000,image:"https://cdn.sneakersquad.nl/uploads/sneakers/CD4487-100.webp?bg=FFF&fit=fill&fm=webp&h=1200&pad=40&signature=c2e29190&trim=auto&trim-sd=1&v=1655218319&w=1200",colors:[
-["قهوه‌ای",{41:2,42:2,43:2,44:2}],["سفید مشکی دیور",{41:2,42:2,43:1,44:2}],["سفید سورمه‌ای قرمز",{41:2,42:2,43:2,44:1}]]},
-{id:5,name:"جردن وان مردانه",category:"جردن",price:1740000,image:"https://images-beta.laced.com/products/a87a9a4e-8ea7-40bd-b94b-a37fbcd864da.jpg?width=3840",colors:[
-["سفید",{41:1,42:1,43:1,44:2}],["مشکی سفید",{}]]},
-{id:6,name:"جردن تراویس بدون ساق مردانه",category:"جردن",price:1998000,image:"https://www.newkick.org/image/cache/WORKING/DM7866-001/Jordan-1-Retro-Low-OG-SP-Travis-Scott-Black-Phantom-DM7866-001-%281%29-2600x2600.jpg",colors:[
-["مشکی طوسی",{41:2,42:2,43:2,44:2}],["سفید سورمه‌ای",{}]]},
-{id:7,name:"ونس مردانه",category:"ونس",price:1970000,image:"https://palmisleskateshop.com/cdn/shop/files/VN000D3H_Y28_HEROcopy-Photoroom_2048x2048.png?v=1781022814",colors:[
-["مشکی",{40:2,41:1,42:1,43:1,44:2}],["سفید",{40:1,41:2,42:2,44:2}]]},
-{id:8,name:"ونس چاپان مردانه",category:"ونس",price:2090000,image:"https://static.sneakerjagers.com/products/660x660/63184.jpg",colors:[
-["مشکی",{41:1,42:3,43:2,44:2}],["سفید",{41:1,42:2,43:2,44:1}]]},
-{id:9,name:"نیوبالانس ۵۳۰ مردانه",category:"نیوبالانس",price:1740000,image:"https://vuoplug.fi/cdn/shop/files/5c1256f19f4f5c6d3002cafa7c1fb552.webp?v=1728901025&width=1333",colors:[
-["سفید",{43:1}],["مشکی",{41:1,42:2,43:2,44:1}]]},
-{id:10,name:"نیوبالانس ۵۳۰ زنانه",category:"نیوبالانس",price:1670000,image:"https://op.gomagcdn.ro/domains/escapesport.ro/files/product/original/new-balance-530-mr530ck-328400.jpg",colors:[
-["سفید",{38:3,39:1,40:3}],["طوسی",{37:2,38:3,39:2,40:2}]]},
-{id:11,name:"نایکی V2K زنانه",category:"نایکی",price:1740000,image:"https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d%2Cc_scale%2Cfl_relative%2Cw_1.0%2Ch_1.0%2Cfl_layer_apply/a1acdcda-d96d-4f21-97f1-1ca863966d41/W%2BNIKE%2BV2K%2BRUN.png",colors:[
-["طوسی صورتی",{38:1,39:1,40:2,41:2}],["سفید مشکی",{38:2,39:2,40:2,41:2}],["مشکی سفید براق",{38:2,39:3,40:2,41:2}],["سفید طوسی",{38:1,40:1,41:1}]]},
-{id:12,name:"نایکی V5K زنانه",category:"نایکی",price:1740000,image:"https://static.nike.com/a/images/t_PDP_1728_v1/f_auto%2Cq_auto%3Aeco%2Cu_9ddf04c7-2a9a-4d76-add1-d15af8f0263d%2Cc_scale%2Cfl_relative%2Cw_1.0%2Ch_1.0%2Cfl_layer_apply/c2cc10f4-9284-4886-b3f9-92ac68636ed9/W%2BNIKE%2BV5%2BRNR.png",colors:[
-["سفید طوسی",{37:4,38:4,39:2,40:4}],["سفید نقره‌ای مشکی",{37:2,38:2,39:1,40:2}]]},
-{id:13,name:"جردن بدون ساق زنانه",category:"جردن",price:1740000,image:"https://static.nike.com/a/images/t_PDP_864_v1%2Cf_auto%2Cq_auto%3Aeco/u_126ab356-44d8-4a06-89b4-fcdcc8df0245%2Cc_scale%2Cfl_relative%2Cw_1.0%2Ch_1.0%2Cfl_layer_apply/i1-74ad2438-d647-46ae-8abd-e0806226e344/calzado-air-jordan-1-low-Vwz1ZR.png",colors:[
-["سفید آبی",{38:2}],["سفید قرمز",{38:1,39:1,40:1}]]},
-{id:14,name:"کتونی اسپرت مردانه",category:"اسپرت",price:1740000,image:"https://cdn.mismishop.rs/media/rs_products/972/424606838_800366332132712_4021395586491814892_n.jpg",colors:[
+{id:1,name:"جردن وان میانه ۱",category:"جردن",price:1640000,image:"images/jordan-mid-1-01.jpg",colors:[
+["مشکی بنفش براق",{39:1,40:1},"images/jordan-mid-1-01.jpg"],
+["سفید مشکی",{38:1,39:3,40:3},"images/jordan-mid-1-02.jpg"],
+["مشکی آبی",{37:1,38:2,39:3,40:2},"images/jordan-mid-1-03.jpg"],
+["آبی سفید",{38:2,39:2,40:1},"images/jordan-mid-1-04.jpg"],
+["مشکی سفید",{37:1,38:1,39:3,40:3},"images/jordan-mid-1-05.jpg"],
+["مشکی",{38:2,39:2,40:2},"images/jordan-mid-1-06.jpg"],
+["طوسی",{37:1,38:1,39:2},"images/jordan-mid-1-07.jpg"],
+["آبی بنفش",{37:1,39:1,40:1},"images/jordan-mid-1-08.jpg"],
+["مشکی قرمز براق",{37:2},"images/jordan-mid-1-extra-01.jpg"],
+["مشکی قرمز",{37:1,38:1,39:2,40:1},"images/jordan-mid-1-extra-02.jpg"]]},
+{id:2,name:"جردن وان میانه ۲",category:"جردن",price:1740000,image:"images/jordan-mid-2-01.jpg",colors:[
+["کرم قهوه‌ای",{39:1},"images/jordan-mid-2-01.jpg"],
+["سفید سرمه‌ای",{38:2},"images/jordan-mid-2-02.jpg"],
+["سفید قرمز",{38:1,39:1,40:1},"images/jordan-mid-2-03.jpg"],
+["مشکی سبز",{},"images/jordan-mid-2-04.jpg"],
+["سفید مشکی",{37:2,38:2,39:2,40:2},"images/jordan-mid-2-05.jpg"],
+["سفید آبی",{37:2,38:2,39:2,40:2},"images/jordan-mid-2-06.jpg"]]},
+{id:3,name:"جردن وان میانه ۳",category:"جردن",price:1870000,image:"images/jordan-mid-3-01.jpg",colors:[
+["سفید قرمز",{37:1,39:1,40:1},"images/jordan-mid-3-01.jpg"],
+["سفید آبی آسمانی",{40:1},"images/jordan-mid-3-02.jpg"],
+["صورتی آبی پاستیلی",{40:1},"images/jordan-mid-3-03.jpg"],
+["مشکی صورتی",{40:2},"images/jordan-mid-3-04.jpg"]]},
+{id:4,name:"جردن تراویس مردانه",category:"جردن",price:2070000,image:"images/jordan-travis-high-01.jpg",colors:[
+["قهوه‌ای",{41:2,42:2,43:2,44:2},"images/jordan-travis-high-01.jpg"],
+["سفید سورمه‌ای قرمز",{41:2,42:2,43:2,44:1},"images/jordan-travis-high-02.jpg"],
+["سفید مشکی دیور",{41:2,42:2,43:1,44:2},"images/jordan-travis-high-03.jpg"]]},
+{id:5,name:"جردن وان مردانه",category:"جردن",price:1740000,image:"images/jordan-1-mens-white.jpg",colors:[
+["سفید",{41:1,42:1,43:1,44:2},"images/jordan-1-mens-white.jpg"],
+["مشکی سفید",{}]]},
+{id:6,name:"جردن تراویس بدون ساق مردانه",category:"جردن",price:1998000,image:"images/jordan-travis-low-mens-black-grey.jpg",colors:[
+["مشکی طوسی",{41:2,42:2,43:2,44:2},"images/jordan-travis-low-mens-black-grey.jpg"],
+["سفید سورمه‌ای",{}]]},
+{id:7,name:"ونس مردانه",category:"ونس",price:1970000,image:"images/mens-sport-shoe-unconfirmed-01.jpg",colors:[
+["مشکی",{40:2,41:1,42:1,43:1,44:2},"images/mens-sport-shoe-unconfirmed-01.jpg"],
+["سفید",{40:1,41:2,42:2,44:2}]]},
+{id:8,name:"نایکی SB چاپان مردانه",category:"نایکی",price:2090000,image:"images/nike-sb-chapan-01.jpg",colors:[
+["سفید",{41:1,42:2,43:2,44:1},"images/nike-sb-chapan-01.jpg"],
+["مشکی",{41:1,42:3,43:2,44:2},"images/nike-sb-chapan-02.jpg"]]},
+{id:9,name:"نیوبالانس ۵۳۰ مردانه",category:"نیوبالانس",price:1740000,image:"images/new-balance-530-mens-black.jpg",colors:[
+["مشکی",{41:1,42:2,43:2,44:1},"images/new-balance-530-mens-black.jpg"],
+["سفید",{43:1}]]},
+{id:10,name:"نیوبالانس ۵۳۰ زنانه",category:"نیوبالانس",price:1670000,image:"images/new-balance-530-women-01.jpg",colors:[
+["طوسی",{37:2,38:3,39:2,40:2},"images/new-balance-530-women-01.jpg"],
+["سفید",{38:3,39:1,40:3},"images/new-balance-530-women-02.jpg"]]},
+{id:11,name:"نایکی V2K زنانه",category:"نایکی",price:1740000,image:"images/nike-v2k-01.jpg",colors:[
+["مشکی سفید براق",{38:2,39:3,40:2,41:2},"images/nike-v2k-01.jpg"],
+["طوسی صورتی",{38:1,39:1,40:2,41:2},"images/nike-v2k-02.jpg"],
+["سفید طوسی",{38:1,40:1,41:1},"images/nike-v2k-03.jpg"],
+["سفید مشکی",{38:2,39:2,40:2,41:2},"images/nike-v2k-04.jpg"]]},
+{id:12,name:"نایکی V5K زنانه",category:"نایکی",price:1740000,image:"images/nike-v5k-01.jpg",colors:[
+["سفید طوسی",{37:4,38:4,39:2,40:4},"images/nike-v5k-01.jpg"],
+["سفید نقره‌ای مشکی",{37:2,38:2,39:1,40:2},"images/nike-v5k-02.jpg"]]},
+{id:13,name:"جردن بدون ساق زنانه",category:"جردن",price:1740000,image:"images/jordan-low-women-01.jpg",colors:[
+["سفید قرمز",{38:1,39:1,40:1},"images/jordan-low-women-01.jpg"],
+["سفید آبی",{38:2},"images/jordan-low-women-02.jpg"]]},
+{id:14,name:"کتونی اسپرت مردانه",category:"اسپرت",price:1740000,image:"",colors:[
 ["مشکی سفید",{41:1,42:1,43:2}],["سفید",{43:1}]]},
-{id:15,name:"نیوبالانس ۹۰۶۰ مردانه",category:"نیوبالانس",price:1270000,image:"https://cdn-images.buyma.com/resizer/item/230728/0097307024/557523917/org.jpg?h=1500&w=1500",colors:[
-["سفید",{41:1,42:5,43:5}]]}
+{id:15,name:"نیوبالانس ۹۰۶۰ مردانه",category:"نیوبالانس",price:1270000,image:"images/new-balance-9060-mens-white.jpg",colors:[
+["سفید",{41:1,42:5,43:5},"images/new-balance-9060-mens-white.jpg"]]}
 ];
 
 let activeFilter="همه";
@@ -177,6 +207,7 @@ let cart=JSON.parse(localStorage.getItem("tikshop-cart")||"[]");
 const money=n=>n.toLocaleString("fa-IR")+" تومان";
 const digits=n=>Number(n).toLocaleString("fa-IR");
 const stockOf=p=>p.colors.reduce((sum,c)=>sum+Object.values(c[1]).reduce((a,b)=>a+b,0),0);
+function photoForColor(p,index=0){return (p.colors[index]&&p.colors[index][2]) || "https://placehold.co/600x450/182018/9cff35?text=Image+Soon";}
 
 function renderFilters(){
  const cats=["همه","جردن","نایکی","نیوبالانس","ونس","اسپرت"];
@@ -188,7 +219,7 @@ function renderProducts(){
  const list=products.filter(p=>(activeFilter==="همه"||p.category===activeFilter)&&p.name.toLowerCase().includes(q));
  document.getElementById("productGrid").innerHTML=list.map(p=>`
  <article class="product">
- <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/600x450/182018/9cff35?text=TIK+SHOP'">
+ <img src="${photoForColor(p,0)}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/600x450/182018/9cff35?text=TIK+SHOP'">
  <div class="product-info">
  <span class="tag">${p.category}</span>
  <h3>${p.name}</h3>
@@ -201,7 +232,7 @@ function openProduct(id){
  selectedProduct=products.find(p=>p.id===id);selectedColor=0;selectedSize=null;quantity=1;
  document.getElementById("modalName").textContent=selectedProduct.name;
  document.getElementById("modalPrice").textContent=money(selectedProduct.price);
- document.getElementById("modalImg").src=selectedProduct.image;
+ document.getElementById("modalImg").src=photoForColor(selectedProduct,selectedColor);
  document.getElementById("qty").textContent=digits(quantity);
  renderOptions();
  document.getElementById("productOverlay").classList.add("show");
@@ -213,7 +244,7 @@ function renderOptions(){
  document.getElementById("sizeOptions").innerHTML=sizes.map(s=>`<button class="option ${selectedSize===s?"selected":""}" ${!c[1][s]?"disabled":""} onclick="chooseSize(${s})">${digits(s)}</button>`).join("");
  document.getElementById("available").textContent=selectedSize?(digits(c[1][selectedSize]||0)+" جفت از این سایز موجود است"):"ابتدا رنگ و سایز را انتخاب کن";
 }
-function chooseColor(i){selectedColor=i;selectedSize=null;quantity=1;document.getElementById("qty").textContent=digits(quantity);renderOptions()}
+function chooseColor(i){selectedColor=i;selectedSize=null;quantity=1;document.getElementById("qty").textContent=digits(quantity);document.getElementById("modalImg").src=photoForColor(selectedProduct,selectedColor);renderOptions()}
 function chooseSize(s){selectedSize=s;quantity=1;document.getElementById("qty").textContent=digits(quantity);renderOptions()}
 function changeQty(n){
  if(!selectedProduct||selectedSize===null)return;
