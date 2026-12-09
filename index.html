@@ -20,14 +20,14 @@ header{position:sticky;top:0;z-index:20;background:#090c09ed;backdrop-filter:blu
 .logo span{color:var(--green)}
 .cart-btn,.green-btn{background:var(--green);color:#101510;border:0;border-radius:12px;padding:10px 17px;font-weight:800}
 .hero{max-width:1200px;margin:22px auto;padding:0 5%}
-.hero-inner{height:390px;min-height:0;border:1px solid #29342a;border-radius:24px;overflow:hidden;position:relative;display:flex;align-items:stretch;background:#0b100b}
-.hero-inner:before{content:"";position:absolute;inset:0 0 0 50%;background:radial-gradient(circle at 70% 50%,#9cff3518,transparent 65%);z-index:0;pointer-events:none}
-.hero-content{position:relative;z-index:2;box-sizing:border-box;padding:24px 22px;width:50%;max-width:50%;margin-left:auto;text-align:right;text-shadow:0 2px 12px #000;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,#0c120c,#101910);border-left:1px solid #263326}
+.hero-inner{height:390px;min-height:0;border:1px solid #29342a;border-radius:24px;overflow:hidden;position:relative;display:block;background:radial-gradient(ellipse at 12% 100%,#173b14 0%,#0b100b 36%,#0b100b 72%)}
+.hero-inner:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,#071007 100%);z-index:0;pointer-events:none}
+.hero-content{position:relative;z-index:2;box-sizing:border-box;padding:24px 28px 145px;width:100%;max-width:none;margin:0;text-align:right;text-shadow:0 2px 12px #000;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;background:transparent;border:0}
 .eyebrow{color:var(--green);font-size:13px;font-weight:800;letter-spacing:2px}
 .hero h1{font-size:clamp(22px,3.2vw,38px);line-height:1.55;margin:12px 0}
 .hero h1 span{color:var(--green)}
 .hero p{color:#c3ccc2;line-height:1.85;font-size:clamp(13px,1.5vw,16px)}
-.hero-art{position:absolute;left:0;top:0;width:50%;height:100%;max-height:none;object-fit:cover;object-position:center center;transform:none;opacity:1;filter:none;z-index:1;border-right:1px solid #344333;display:block}
+.hero-art{position:absolute;left:0;bottom:0;top:auto;width:32%;height:43%;max-height:none;object-fit:contain;object-position:left bottom;transform:none;opacity:1;filter:drop-shadow(0 8px 12px #000);z-index:1;border:0;display:block}
 .section{max-width:1200px;margin:35px auto;padding:0 5%}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
 .section-head h2{font-size:22px;margin:0}
@@ -70,7 +70,7 @@ footer strong{color:var(--green)}
 .total{font-size:19px;font-weight:900;color:var(--green);margin:18px 0}
 .empty{text-align:center;color:var(--muted);padding:25px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product img{height:180px}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product img{height:155px}.product-info{padding:10px}.product h3{font-size:12px}.price{font-size:15px}.hero-inner{height:340px;min-height:0;align-items:stretch}.hero-content{box-sizing:border-box;padding:14px 10px;width:50%;max-width:50%;margin-left:auto;justify-content:center;align-items:flex-start;gap:0}.hero .eyebrow{font-size:9px;letter-spacing:.6px;line-height:1.5}.hero h1{font-size:18px;line-height:1.65;margin:9px 0}.hero p{font-size:11px;line-height:1.75;margin:5px 0 10px}.hero .green-btn{font-size:10px;padding:10px 8px;border-radius:10px;white-space:nowrap}.hero-art{width:50%;height:100%;left:0;top:0;object-fit:cover;object-position:center center;transform:none}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product img{height:155px}.product-info{padding:10px}.product h3{font-size:12px}.price{font-size:15px}.hero-inner{height:360px;min-height:0}.hero-content{box-sizing:border-box;padding:20px 18px 125px;width:100%;max-width:none;margin:0;justify-content:flex-start;align-items:stretch;gap:0}.hero .eyebrow{font-size:10px;letter-spacing:1px;line-height:1.5}.hero h1{font-size:23px;line-height:1.55;margin:10px 0}.hero p{font-size:13px;line-height:1.75;margin:5px 0 10px}.hero .green-btn{font-size:12px;padding:10px 12px;border-radius:10px;white-space:nowrap}.hero-art{width:36%;height:35%;left:0;bottom:0;top:auto;object-fit:contain;object-position:left bottom;transform:none}}
 </style>
 </head>
 <body>
